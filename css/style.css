@@ -66,6 +66,7 @@
   --szin-kiemelo-hover: #8f3d1b;
   --szin-kiemelo-halvany: #f6e6dc;
   --szin-kiemelo-szoveg: #ffffff;
+  --szin-kiemelo-eros: #8f3d1b; /* kiemelő szín halvány háttéren is 4.5:1 fölött */
 
   /* Makrók színei a tápérték-blokkhoz */
   --szin-feherje: #c0663e;
@@ -103,6 +104,7 @@
   --szin-kiemelo-hover: #f0a47e;
   --szin-kiemelo-halvany: #3a2619;
   --szin-kiemelo-szoveg: #1a1310;
+  --szin-kiemelo-eros: #f0a47e;
 
   --szin-feherje: #e58b5f;
   --szin-szenhidrat: #e2b85a;
@@ -168,6 +170,9 @@ button { font: inherit; color: inherit; }
 }
 
 main:focus { outline: none; }
+
+/* A JavaScripttel feltöltött sablonoldalak helyet foglalnak, hogy a lábléc ne ugráljon betöltéskor */
+#nemzet-oldal, #recept-oldal { min-height: calc(100vh - var(--fejlec-magassag)); }
 
 .sr-only {
   position: absolute !important;
@@ -613,6 +618,8 @@ main:focus { outline: none; }
 .hero__szamok span { font-size: .85rem; color: var(--szin-halvany); }
 
 .hero__kollazs {
+  /* Két négyzet + rés: a doboz pontosan négyzetes, így betöltéskor nem ugrik az oldal */
+  aspect-ratio: 1 / 1;
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: .9rem;
@@ -1208,7 +1215,7 @@ main:focus { outline: none; }
   width: 2.5rem; height: 2.5rem;
   border-radius: 50%;
   background: var(--szin-kiemelo-halvany);
-  color: var(--szin-kiemelo);
+  color: var(--szin-kiemelo-eros);
   font-family: var(--betu-cim);
   font-weight: 700;
   font-size: 1.2rem;
@@ -1224,7 +1231,19 @@ main:focus { outline: none; }
   background: var(--szin-kiemelo-halvany);
   font-size: .95rem;
 }
-.tipp strong { color: var(--szin-kiemelo); }
+.tipp strong { color: var(--szin-kiemelo-eros); }
+
+/* 404 oldal */
+.hiba404__kod {
+  margin: 0;
+  font-family: var(--betu-cim);
+  font-size: clamp(5rem, 18vw, 9rem);
+  font-weight: 700;
+  line-height: 1;
+  color: var(--szin-kiemelo);
+  opacity: .9;
+}
+.hiba404__alcim { font-size: 1.2rem; margin: 2.5rem 0 1rem; }
 
 /* Nemzeti bevezető */
 .bevezeto {

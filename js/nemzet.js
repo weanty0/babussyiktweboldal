@@ -9,7 +9,7 @@
 
   // Ismeretlen vagy hiányzó nemzet: barátságos hibaüzenet a sablon helyett
   if (!n) {
-    document.title = "Nem található konyha – Ízatlasz";
+    I.metaBeallit("Nem található konyha – Ízatlasz", "Ez a konyha nem található az Ízatlaszban.");
     hely.innerHTML = '<section class="kontener szakasz"><div class="ures">' +
       "<h1>Ezt a konyhát nem találjuk</h1>" +
       "<p>Lehet, hogy elírás van a címben. Válassz a konyhák közül a kezdőoldalon.</p>" +
@@ -17,7 +17,7 @@
     return;
   }
 
-  document.title = n.cim + " – Ízatlasz";
+  I.metaBeallit(n.cim + " – Ízatlasz", n.cim + ": " + n.leiras);
   var receptek = I.receptekNemzetSzerint(n.id);
 
   // --- Fejléc ---

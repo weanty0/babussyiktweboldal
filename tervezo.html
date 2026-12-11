@@ -5,10 +5,32 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Étkezéstervező – Ízatlasz</title>
   <meta name="description" content="Állíts össze egy napot reggelitől desszertig, összesített kalóriával és makrókkal.">
+  <!-- Megosztási előnézet (Open Graph) -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Ízatlasz">
+  <meta property="og:locale" content="hu_HU">
+  <meta property="og:title" content="Étkezéstervező – Ízatlasz">
+  <meta property="og:description" content="Állíts össze egy napot reggelitől desszertig, összesített kalóriával és makrókkal.">
+  <meta name="twitter:card" content="summary">
+  <meta name="theme-color" content="#b04f26">
   <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="css/style.css">
-  <!-- A téma (világos/sötét) beállítása még a megjelenítés előtt, hogy ne villanjon -->
-  <script src="js/tema.js"></script>
+  <!-- A téma (világos/sötét) beállítása még a megjelenítés előtt, hogy ne villanjon.
+       Beágyazva, mert így nem kell rá külön fájlt letölteni a rajzolás előtt. -->
+  <script>
+  (function () {
+    var tema = null;
+    try {
+      tema = localStorage.getItem("izatlasz-tema");
+    } catch (e) {
+      // Egyes böngészőkben (pl. privát mód) a localStorage tiltott; ekkor a rendszerbeállítás dönt.
+    }
+    if (tema !== "sotet" && tema !== "vilagos") {
+      tema = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "sotet" : "vilagos";
+    }
+    document.documentElement.setAttribute("data-tema", tema);
+  })();
+  </script>
 </head>
 <body class="oldal-tervezo">
   <a class="ugras" href="#tartalom">Ugrás a tartalomra</a>
@@ -61,7 +83,13 @@
             <button type="button" class="gomb gomb--masod gomb--kicsi" id="terv-urit">Terv törlése</button>
           </div>
         </div>
-        <div class="terv-racs" id="terv-helyek"></div>
+        <!-- Statikus váz: ugyanakkora, mint a JavaScripttel kirajzolt tartalom, így betöltéskor nem ugrik az oldal -->
+        <div class="terv-racs" id="terv-helyek">
+          <article class="terv-hely terv-hely--ures"><div class="terv-hely__kep"><div class="kep kep--16x9 kep--ures" aria-hidden="true"></div></div><div class="terv-hely__torzs"><h3 class="terv-hely__etkezes">Reggeli</h3><p class="terv-hely__adat">Betöltés…</p><div class="valaszto"><select disabled aria-label="Reggeli receptje"><option>–</option></select></div></div></article>
+          <article class="terv-hely terv-hely--ures"><div class="terv-hely__kep"><div class="kep kep--16x9 kep--ures" aria-hidden="true"></div></div><div class="terv-hely__torzs"><h3 class="terv-hely__etkezes">Ebéd</h3><p class="terv-hely__adat">Betöltés…</p><div class="valaszto"><select disabled aria-label="Ebéd receptje"><option>–</option></select></div></div></article>
+          <article class="terv-hely terv-hely--ures"><div class="terv-hely__kep"><div class="kep kep--16x9 kep--ures" aria-hidden="true"></div></div><div class="terv-hely__torzs"><h3 class="terv-hely__etkezes">Vacsora</h3><p class="terv-hely__adat">Betöltés…</p><div class="valaszto"><select disabled aria-label="Vacsora receptje"><option>–</option></select></div></div></article>
+          <article class="terv-hely terv-hely--ures"><div class="terv-hely__kep"><div class="kep kep--16x9 kep--ures" aria-hidden="true"></div></div><div class="terv-hely__torzs"><h3 class="terv-hely__etkezes">Desszert</h3><p class="terv-hely__adat">Betöltés…</p><div class="valaszto"><select disabled aria-label="Desszert receptje"><option>–</option></select></div></div></article>
+        </div>
       </section>
       <aside class="panel tervezo__osszeg" aria-labelledby="osszeg-cim">
         <h2 id="osszeg-cim">Napi összesítés</h2>

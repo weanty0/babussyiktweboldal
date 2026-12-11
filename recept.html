@@ -4,11 +4,33 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Recept – Ízatlasz</title>
-  <meta name="description" content="Recept hozzávalókkal, lépésekkel és tápértékkel.">
+  <meta name="description" content="Recept pontos hozzávalókkal, számozott lépésekkel, becsült tápértékkel és allergénekkel.">
+  <!-- Megosztási előnézet (Open Graph) -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Ízatlasz">
+  <meta property="og:locale" content="hu_HU">
+  <meta property="og:title" content="Recept – Ízatlasz">
+  <meta property="og:description" content="Recept pontos hozzávalókkal, számozott lépésekkel, becsült tápértékkel és allergénekkel.">
+  <meta name="twitter:card" content="summary">
+  <meta name="theme-color" content="#b04f26">
   <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="css/style.css">
-  <!-- A téma (világos/sötét) beállítása még a megjelenítés előtt, hogy ne villanjon -->
-  <script src="js/tema.js"></script>
+  <!-- A téma (világos/sötét) beállítása még a megjelenítés előtt, hogy ne villanjon.
+       Beágyazva, mert így nem kell rá külön fájlt letölteni a rajzolás előtt. -->
+  <script>
+  (function () {
+    var tema = null;
+    try {
+      tema = localStorage.getItem("izatlasz-tema");
+    } catch (e) {
+      // Egyes böngészőkben (pl. privát mód) a localStorage tiltott; ekkor a rendszerbeállítás dönt.
+    }
+    if (tema !== "sotet" && tema !== "vilagos") {
+      tema = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "sotet" : "vilagos";
+    }
+    document.documentElement.setAttribute("data-tema", tema);
+  })();
+  </script>
 </head>
 <body class="oldal-recept">
   <a class="ugras" href="#tartalom">Ugrás a tartalomra</a>

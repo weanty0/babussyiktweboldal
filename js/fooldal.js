@@ -11,7 +11,7 @@
       .filter(Boolean)
       .map(function (r) {
         return '<a href="recept.html?id=' + encodeURIComponent(r.id) + '" aria-label="' + I.esc(r.nev) + '">' +
-          I.receptKepHTML(r, "", true) + "</a>";
+          I.receptKepHTML(r, "", true, "(min-width: 900px) 25vw, 50vw") + "</a>";
       }).join("");
   }
 

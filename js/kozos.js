@@ -36,6 +36,16 @@ var Izatlasz = (function () {
     return m ? decodeURIComponent(m[1].replace(/\+/g, " ")) : null;
   }
 
+  // --- Oldalcím, leírás és megosztási (Open Graph) adatok frissítése a sablonoldalakon ---
+  function metaBeallit(cim, leiras) {
+    document.title = cim;
+    var parok = [['meta[name="description"]', leiras], ['meta[property="og:title"]', cim], ['meta[property="og:description"]', leiras]];
+    parok.forEach(function (p) {
+      var m = document.querySelector(p[0]);
+      if (m && p[1]) m.setAttribute("content", p[1]);
+    });
+  }
+
   // --- Idő ---
   function idoSzoveg(perc) {
     if (perc < 60) return perc + " perc";
@@ -108,18 +118,24 @@ var Izatlasz = (function () {
     var stilus = "--k1:" + o.k1 + ";--k2:" + o.k2;
     var osztaly = "kep" + (o.osztaly ? " " + o.osztaly : "") + (vanFoto ? " kep--foto" : "");
     if (vanFoto) {
+      // Ha van kisebb (800 px széles) változat is az images/kicsi/ mappában, a böngésző
+      // a kártyákhoz azt tölti le, a nagy képet csak ott, ahol tényleg nagy a hely.
+      var kicsi = FELTOLTOTT_KEPEK.indexOf("kicsi/" + o.fajl) !== -1;
+      var srcset = kicsi ? ' srcset="images/kicsi/' + esc(o.fajl) + ' 800w, images/' + esc(o.fajl) + ' 1600w"' +
+        ' sizes="' + (o.meretek || "(min-width: 1180px) 280px, (min-width: 600px) 45vw, 100vw") + '"' : "";
       return '<div class="' + osztaly + '" style="' + stilus + '">' +
-        '<img src="images/' + esc(o.fajl) + '" alt="' + esc(o.alt) + '"' +
-        (o.kiemelt ? "" : ' loading="lazy"') + ' decoding="async"></div>';
+        '<img src="images/' + esc(o.fajl) + '"' + srcset + ' alt="' + esc(o.alt) + '" width="1600" height="1200"' +
+        (o.kiemelt ? ' fetchpriority="high"' : ' loading="lazy"') + ' decoding="async"></div>';
     }
     return '<div class="' + osztaly + '" style="' + stilus + '" role="img" aria-label="' + esc(o.alt) + '">' +
       (o.felirat ? '<span class="kep__felirat" aria-hidden="true">' + esc(o.felirat) + "</span>" : "") +
       "</div>";
   }
-  function receptKepHTML(r, osztaly, kiemelt) {
+  function receptKepHTML(r, osztaly, kiemelt, meretek) {
     var n = nemzet(r.nemzet);
     var a = ARNYALAT[r.etkezes] || ARNYALAT.ebed;
     return kepHTML({
+      meretek: meretek,
       fajl: r.id + ".jpg",
       alt: r.kepAlt,
       felirat: r.nev,
@@ -325,6 +341,7 @@ var Izatlasz = (function () {
     etkezesNev: etkezesNev,
     receptekNemzetSzerint: receptekNemzetSzerint,
     parameter: parameter,
+    metaBeallit: metaBeallit,
     idoSzoveg: idoSzoveg,
     mennyiseg: mennyiseg,
     osszIdo: osszIdo,

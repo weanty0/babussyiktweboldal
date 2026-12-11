@@ -8,7 +8,7 @@
   var r = I.recept(I.parameter("id"));
 
   if (!r) {
-    document.title = "Nem található recept – Ízatlasz";
+    I.metaBeallit("Nem található recept – Ízatlasz", "Ez a recept nem található az Ízatlaszban.");
     hely.innerHTML = '<section class="kontener szakasz"><div class="ures">' +
       "<h1>Ezt a receptet nem találjuk</h1>" +
       "<p>Lehet, hogy elírás van a címben, vagy a recept már nem elérhető.</p>" +
@@ -17,7 +17,7 @@
   }
 
   var n = I.nemzet(r.nemzet);
-  document.title = r.nev + " – " + n.cim + " – Ízatlasz";
+  I.metaBeallit(r.nev + " – " + n.cim + " – Ízatlasz", r.nev + " (" + n.nev.toLowerCase() + " " + I.etkezesNev(r.etkezes).toLowerCase() + "): " + r.leiras);
   var t = r.tapertek;
 
   // Makrók energiaaránya (1 g fehérje/szénhidrát = 4 kcal, 1 g zsír = 9 kcal)
@@ -85,7 +85,7 @@
       '<li><a href="nemzet.html?n=' + encodeURIComponent(n.id) + '">' + I.esc(n.cim) + "</a></li>" +
       '<li aria-current="page">' + I.esc(r.nev) + "</li></ol>" +
       '<div class="recept-fej__racs">' +
-        I.receptKepHTML(r, "", true) +
+        I.receptKepHTML(r, "", true, "(min-width: 900px) 50vw, 100vw") +
         "<div>" +
           '<span class="felcim">' + I.esc(n.nev) + " · " + I.esc(I.etkezesNev(r.etkezes)) + "</span>" +
           "<h1>" + I.esc(r.nev) + "</h1>" +

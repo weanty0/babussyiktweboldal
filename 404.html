@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Az oldal nem található – Ízatlasz</title>
+  <meta name="description" content="A keresett oldal nem található az Ízatlasz receptgyűjteményben.">
+  <meta name="robots" content="noindex">
+  <!-- Megosztási előnézet (Open Graph) -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Ízatlasz">
+  <meta property="og:locale" content="hu_HU">
+  <meta property="og:title" content="Az oldal nem található – Ízatlasz">
+  <meta property="og:description" content="A keresett oldal nem található az Ízatlasz receptgyűjteményben.">
+  <meta name="twitter:card" content="summary">
+  <meta name="theme-color" content="#b04f26">
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+  <!-- A téma (világos/sötét) beállítása még a megjelenítés előtt, hogy ne villanjon.
+       Beágyazva, mert így nem kell rá külön fájlt letölteni a rajzolás előtt. -->
+  <script>
+  (function () {
+    var tema = null;
+    try {
+      tema = localStorage.getItem("izatlasz-tema");
+    } catch (e) {
+      // Egyes böngészőkben (pl. privát mód) a localStorage tiltott; ekkor a rendszerbeállítás dönt.
+    }
+    if (tema !== "sotet" && tema !== "vilagos") {
+      tema = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "sotet" : "vilagos";
+    }
+    document.documentElement.setAttribute("data-tema", tema);
+  })();
+  </script>
+</head>
+<body class="oldal-404">
+  <a class="ugras" href="#tartalom">Ugrás a tartalomra</a>
+
+  <header class="fejlec">
+    <div class="kontener fejlec__belso">
+      <a class="logo" href="index.html">
+        <svg class="logo__jel" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="currentColor"/><path d="M10 20.5c0-3.6 2.7-6.5 6-6.5s6 2.9 6 6.5M8.5 20.5h15M16 10.5v2" fill="none" stroke="var(--szin-hatter)" stroke-width="1.8" stroke-linecap="round"/></svg>
+        <span>Ízatlasz</span>
+      </a>
+
+      <button class="menu-gomb" type="button" aria-expanded="false" aria-controls="fomenu">
+        <span class="menu-gomb__vonal" aria-hidden="true"></span>
+        <span class="sr-only">Menü</span>
+      </button>
+
+      <nav id="fomenu" class="fomenu" aria-label="Fő navigáció">
+        <ul class="fomenu__lista">
+          <li><a href="index.html#konyhak">Konyhák</a></li>
+          <li><a href="index.html#kereses">Keresés</a></li>
+          <li><a href="kedvencek.html" data-oldal="kedvencek">Kedvencek <span class="szamlalo" data-kedvenc-szam hidden></span></a></li>
+          <li><a href="tervezo.html" data-oldal="tervezo">Tervező</a></li>
+          <li><a href="bevasarlolista.html" data-oldal="bevasarlas">Bevásárlólista</a></li>
+        </ul>
+        <button class="tema-gomb" type="button" aria-pressed="false" title="Sötét mód be/ki">
+          <svg class="ikon ikon--hold" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg>
+          <svg class="ikon ikon--nap" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+          <span class="sr-only">Sötét mód</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="tartalom" tabindex="-1">
+    <section class="kontener szakasz hiba404">
+      <p class="hiba404__kod" aria-hidden="true">404</p>
+      <h1>Ezt az oldalt nem találjuk</h1>
+      <p class="lapfej__leiras">Lehet, hogy elírás van a címben, vagy az oldal már nem létezik. Ne aggódj, a receptek megvannak!</p>
+      <div class="hero__gombok">
+        <a class="gomb gomb--fo" href="index.html">Vissza a főoldalra</a>
+        <a class="gomb gomb--masod" href="index.html#kereses">Recept keresése</a>
+      </div>
+      <h2 class="hiba404__alcim">Vagy válassz konyhát:</h2>
+      <ul class="cimkesor">
+        <li><a class="gomb gomb--masod gomb--kicsi" href="nemzet.html?n=magyar">Magyar</a></li>
+        <li><a class="gomb gomb--masod gomb--kicsi" href="nemzet.html?n=olasz">Olasz</a></li>
+        <li><a class="gomb gomb--masod gomb--kicsi" href="nemzet.html?n=francia">Francia</a></li>
+        <li><a class="gomb gomb--masod gomb--kicsi" href="nemzet.html?n=gorog">Görög</a></li>
+        <li><a class="gomb gomb--masod gomb--kicsi" href="nemzet.html?n=spanyol">Spanyol</a></li>
+        <li><a class="gomb gomb--masod gomb--kicsi" href="nemzet.html?n=mexikoi">Mexikói</a></li>
+        <li><a class="gomb gomb--masod gomb--kicsi" href="nemzet.html?n=japan">Japán</a></li>
+        <li><a class="gomb gomb--masod gomb--kicsi" href="nemzet.html?n=indiai">Indiai</a></li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="lablec">
+    <div class="kontener lablec__racs">
+      <div>
+        <a class="logo logo--lablec" href="index.html"><span>Ízatlasz</span></a>
+        <p class="lablec__szoveg">Receptek a világ nyolc konyhájából, reggelitől a desszertig. Iskolai csoportprojekt.</p>
+      </div>
+      <nav aria-label="Konyhák">
+        <h2 class="lablec__cim">Konyhák</h2>
+        <ul class="lablec__lista">
+          <li><a href="nemzet.html?n=magyar">Magyar</a></li>
+          <li><a href="nemzet.html?n=olasz">Olasz</a></li>
+          <li><a href="nemzet.html?n=francia">Francia</a></li>
+          <li><a href="nemzet.html?n=gorog">Görög</a></li>
+          <li><a href="nemzet.html?n=spanyol">Spanyol</a></li>
+          <li><a href="nemzet.html?n=mexikoi">Mexikói</a></li>
+          <li><a href="nemzet.html?n=japan">Japán</a></li>
+          <li><a href="nemzet.html?n=indiai">Indiai</a></li>
+        </ul>
+      </nav>
+      <div>
+        <h2 class="lablec__cim">Jó tudni</h2>
+        <p class="lablec__szoveg">A tápértékek a hozzávalókból számolt <strong>becsült értékek</strong> egy adagra. Az oldal AI segítségével készült, részletek a README-ben.</p>
+      </div>
+    </div>
+    <div class="kontener lablec__also">
+      <p>© 2026 Ízatlasz csapat</p>
+      <a href="#tartalom" class="lablec__fel">Vissza a tetejére ↑</a>
+    </div>
+  </footer>
+  <script src="js/receptek.js" defer></script>
+  <script src="js/kozos.js" defer></script>
+</body>
+</html>
