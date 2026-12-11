@@ -1394,6 +1394,46 @@ main:focus { outline: none; }
 }
 .bv-sajat input:focus-visible { outline: 3px solid var(--szin-kiemelo); outline-offset: 1px; }
 
+/* ---------- Étkezéstervező ---------- */
+.tervezo { display: grid; gap: 1.5rem; padding-bottom: 4rem; align-items: start; }
+.tervezo__fej { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .75rem; margin-bottom: 1rem; }
+.tervezo__fej h2 { font-size: 1.45rem; margin: 0; }
+.terv-racs { display: grid; gap: 1rem; }
+.terv-hely {
+  display: grid;
+  grid-template-columns: 120px 1fr;
+  overflow: hidden;
+  border: 1px solid var(--szin-keret);
+  border-radius: var(--kerekites);
+  background: var(--szin-felulet);
+}
+.terv-hely__kep .kep { height: 100%; aspect-ratio: auto; min-height: 100%; }
+.terv-hely__kep .kep::before { width: 70%; }
+.terv-hely__kep .kep__felirat { display: none; }
+.kep--ures { background: var(--szin-felulet-2); }
+.kep--ures::before { border-color: var(--szin-keret); box-shadow: none; }
+.terv-hely__torzs { padding: .9rem 1rem 1rem; min-width: 0; }
+.terv-hely__etkezes {
+  margin: 0 0 .2rem;
+  font-family: var(--betu-szoveg);
+  font-size: .75rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase;
+  color: var(--szin-kiemelo);
+}
+.terv-hely__nev { margin: 0; font-family: var(--betu-cim); font-size: 1.15rem; font-weight: 600; }
+.terv-hely__nev a { color: var(--szin-szoveg); text-decoration: none; }
+.terv-hely__nev a:hover { color: var(--szin-kiemelo); }
+.terv-hely__adat { margin: .15rem 0 .6rem; font-size: .85rem; color: var(--szin-halvany); }
+.terv-hely--ures { border-style: dashed; }
+.tervezo__osszeg h2 { font-size: 1.45rem; }
+.tervezo__kcal { margin: 0 0 1rem; }
+.tervezo__kcal strong { font-family: var(--betu-cim); font-size: 2.4rem; line-height: 1; }
+.tervezo__kcal span { color: var(--szin-halvany); font-size: .9rem; }
+.makro--kcal { --makro-szin: var(--szin-kiemelo); }
+.tervezo__megj, .tervezo__ures { font-size: .82rem; color: var(--szin-halvany); margin: 1rem 0 0; }
+.tervezo__lista { display: grid; gap: .6rem; justify-items: start; margin-top: 1.25rem; padding-top: 1.25rem; border-top: 1px solid var(--szin-keret); }
+.tervezo__lista label { font-weight: 600; font-size: .92rem; }
+.gomb--tiltott { opacity: .45; cursor: not-allowed; }
+
 /* "Ugyanebből a konyhából" */
 .tovabbi { padding-block: 3rem 4rem; border-top: 1px solid var(--szin-keret); }
 
@@ -1527,6 +1567,11 @@ main:focus { outline: none; }
   .tapertek__fej { grid-column: 1 / -1; }
 
   .bv { grid-template-columns: minmax(320px, 420px) 1fr; gap: 2rem; }
+  .tervezo { grid-template-columns: 1fr minmax(320px, 380px); gap: 2.5rem; }
+  .tervezo__osszeg { position: sticky; top: calc(var(--fejlec-magassag) + 1.5rem); }
+  .terv-racs { grid-template-columns: 1fr 1fr; }
+  .terv-hely { grid-template-columns: 1fr; }
+  .terv-hely__kep .kep { aspect-ratio: 16 / 9; height: auto; min-height: 0; }
   .bv__receptek { position: sticky; top: calc(var(--fejlec-magassag) + 1.5rem); }
   .recept-torzs { grid-template-columns: minmax(300px, 380px) 1fr; gap: 3rem; align-items: start; }
   .recept-torzs .panel--hozzavalok { position: sticky; top: calc(var(--fejlec-magassag) + 1.5rem); }
