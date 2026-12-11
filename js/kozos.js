@@ -44,6 +44,33 @@ var Izatlasz = (function () {
   }
   function osszIdo(r) { return r.ido.elokeszites + r.ido.fozes; }
 
+  // --- Mennyiségek kiírása (az adagszám-váltó is ezt használja) ---
+  var TORT = { 0.25: "¼", 0.5: "½", 0.75: "¾" };
+  // Ezeknél az egységeknél tört alakot írunk (pl. 1 ½ ek), a többinél tizedest vagy kerekítést
+  var TORTES_EGYSEG = ["ek", "tk", "csipet", "db", "fej", "gerezd", "szelet", "szál", "csokor", "marék", "doboz", ""];
+  function szamSzoveg(v) {
+    return String(Math.round(v * 10) / 10).replace(".", ",");
+  }
+  function mennyiseg(m, e, szorzo) {
+    if (m == null || m === "") return "";
+    var v = m * (szorzo || 1);
+    var szoveg;
+    if (e === "g" || e === "ml") {
+      // Kerekítés a konyhai mérés pontosságához
+      v = v < 20 ? Math.round(v) : v < 100 ? Math.round(v / 5) * 5 : Math.round(v / 10) * 10;
+      szoveg = String(Math.max(v, 1));
+    } else if (TORTES_EGYSEG.indexOf(e) !== -1) {
+      var lepes = (e === "ek" || e === "tk") ? 0.25 : 0.5;
+      v = Math.max(Math.round(v / lepes) * lepes, lepes);
+      var egesz = Math.floor(v), maradek = Math.round((v - egesz) * 100) / 100;
+      szoveg = (egesz ? String(egesz) : "") + (maradek ? (egesz ? " " : "") + TORT[maradek] : "");
+    } else {
+      // kg, l, dl: egy tizedesjegy, magyar tizedesvesszővel
+      szoveg = szamSzoveg(Math.max(v, 0.1));
+    }
+    return szoveg + (e ? " " + e : "");
+  }
+
   // --- Színek a helyőrzőkhöz ---
   function hexKever(a, b, t) {
     var x = parseInt(a.slice(1), 16), y = parseInt(b.slice(1), 16);
@@ -144,6 +171,7 @@ var Izatlasz = (function () {
     receptekNemzetSzerint: receptekNemzetSzerint,
     parameter: parameter,
     idoSzoveg: idoSzoveg,
+    mennyiseg: mennyiseg,
     osszIdo: osszIdo,
     receptKepHTML: receptKepHTML,
     nemzetKepHTML: nemzetKepHTML,

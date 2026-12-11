@@ -743,6 +743,15 @@ main:focus { outline: none; }
   margin: -.2rem 0 1rem;
 }
 .recept-fej__leiras { font-size: 1.08rem; margin-bottom: 1.5rem; }
+.recept-fej__ido {
+  display: flex;
+  align-items: flex-start;
+  gap: .5rem;
+  margin: -.5rem 0 1.5rem;
+  font-size: .9rem;
+  color: var(--szin-halvany);
+}
+.recept-fej__ido .ikon { margin-top: .2rem; }
 
 .adatsor {
   display: grid;
@@ -794,6 +803,7 @@ main:focus { outline: none; }
   gap: .5rem;
 }
 .tapertek__fej h2 { font-size: 1.45rem; margin: 0; }
+.tapertek__alcim { font-family: var(--betu-szoveg); font-size: .9rem; font-weight: 500; color: var(--szin-halvany); margin-left: .35rem; }
 .tapertek__becsles {
   display: inline-flex;
   align-items: center;
@@ -844,6 +854,7 @@ main:focus { outline: none; }
   display: flex;
   justify-content: space-between;
   align-items: baseline;
+  gap: 1rem;
   margin-bottom: .35rem;
   font-size: .95rem;
 }
@@ -854,7 +865,7 @@ main:focus { outline: none; }
   border-radius: 3px;
   background: var(--makro-szin);
 }
-.makro__ertek { font-weight: 600; font-variant-numeric: tabular-nums; }
+.makro__ertek { font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .makro__ertek small { font-weight: 400; color: var(--szin-halvany); margin-left: .35rem; }
 .makro__savh {
   height: 8px;
@@ -895,6 +906,7 @@ main:focus { outline: none; }
   margin-bottom: 1rem;
 }
 .panel__fej h2 { font-size: 1.45rem; margin: 0; }
+.panel__megjegyzes { font-size: .88rem; color: var(--szin-halvany); margin: -.5rem 0 .5rem; }
 
 .adagolo {
   display: inline-flex;
@@ -1137,7 +1149,7 @@ main:focus { outline: none; }
   .recept-fej { padding-block: 3rem; }
   .recept-fej__racs { grid-template-columns: 1.1fr 1fr; gap: 3.5rem; }
 
-  .tapertek { grid-template-columns: auto 1fr; align-items: center; column-gap: 3rem; padding: 2rem; }
+  .tapertek { grid-template-columns: 1fr 1fr; align-items: center; column-gap: 3.5rem; padding: 2rem 2.25rem; }
   .tapertek__fej { grid-column: 1 / -1; }
 
   .recept-torzs { grid-template-columns: minmax(300px, 380px) 1fr; gap: 3rem; align-items: start; }
