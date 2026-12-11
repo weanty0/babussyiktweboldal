@@ -81,12 +81,15 @@
     '<div class="kontener">' +
     // --- Tápérték ---
     '<section class="tapertek" aria-labelledby="tapertek-cim">' +
-      '<div class="tapertek__fej"><h2 id="tapertek-cim">Tápérték <span class="tapertek__alcim">1 adagra</span></h2>' +
-      '<span class="tapertek__becsles">' + I.IKON.info + "Becsült érték</span></div>" +
+      '<div class="tapertek__fej"><h2 id="tapertek-cim">Tápérték <span class="tapertek__alcim" id="tapertek-alcim">1 adagra</span></h2>' +
+      '<div class="tapertek__jobb"><div class="kapcsolo" role="group" aria-label="Tápérték nézet">' +
+        '<button type="button" data-nezet="adag" aria-pressed="true">1 adag</button>' +
+        '<button type="button" data-nezet="ossz" aria-pressed="false">Teljes recept</button></div>' +
+      '<span class="tapertek__becsles">' + I.IKON.info + "Becsült érték</span></div></div>" +
       '<div class="tapertek__kaloria">' +
         '<div class="kcal-kor" style="--p:' + pP + ";--q:" + pC + '" role="img" aria-label="Kalória: kb. ' + t.kcal + " kcal; energiaarány: fehérje " + pP + "%, szénhidrát " + pC + "%, zsír " + pF + '%">' +
           '<div class="kcal-kor__ertek"><strong data-tap="kcal">' + t.kcal + "</strong><span>kcal</span></div></div>" +
-        '<p class="tapertek__magyarazat">A hozzávalókból számolt <strong>becsült érték</strong> egy adagra. A gyűrű azt mutatja, hogy az energia mekkora része származik fehérjéből, szénhidrátból és zsírból.</p>' +
+        '<p class="tapertek__magyarazat">A hozzávalókból számolt <strong>becsült érték</strong>. A gyűrű azt mutatja, hogy az energia mekkora része származik fehérjéből, szénhidrátból és zsírból.</p>' +
       "</div>" +
       '<ul class="makrok">' +
         makroSor("feherje", "Fehérje", t.feherje, pP) +
@@ -130,4 +133,83 @@
       });
     });
   });
+
+  // =========================================================
+  // Interaktív funkciók
+  // =========================================================
+
+  // --- Kedvenc és nyomtatás gomb ---
+  var gombHely = document.getElementById("recept-gombok");
+  gombHely.innerHTML =
+    '<button type="button" class="gomb gomb--masod gomb--kedvenc" data-kedvenc="' + I.esc(r.id) + '" aria-pressed="' + I.kedvenc(r.id) + '">' +
+      I.IKON.sziv + '<span class="kedvenc-felirat"></span></button>' +
+    '<button type="button" class="gomb gomb--masod" id="nyomtatas">' + I.IKON.nyomtato + "Nyomtatás</button>";
+  var kedvencGomb = gombHely.querySelector("[data-kedvenc]");
+  function kedvencFelirat() {
+    var be = I.kedvenc(r.id);
+    kedvencGomb.setAttribute("aria-pressed", String(be));
+    kedvencGomb.querySelector(".kedvenc-felirat").textContent = be ? "Kedvencekben" : "Kedvencekhez";
+  }
+  kedvencFelirat();
+  document.addEventListener("kedvencek-valtozott", kedvencFelirat);
+  document.getElementById("nyomtatas").addEventListener("click", function () { window.print(); });
+
+  // --- Adagszám-váltó: a mennyiségeket és a teljes recept tápértékét számolja át ---
+  var adag = r.adag;
+  var MAX = Math.max(r.adag * 4, 12);
+  document.getElementById("adagolo-hely").innerHTML =
+    '<div class="adagolo" role="group" aria-label="Adagszám">' +
+      '<button type="button" id="adag-minusz" aria-label="Kevesebb adag">−</button>' +
+      '<output id="adag-szam" aria-live="polite"></output>' +
+      '<button type="button" id="adag-plusz" aria-label="Több adag">+</button>' +
+    "</div>";
+  var minusz = document.getElementById("adag-minusz");
+  var plusz = document.getElementById("adag-plusz");
+  var adagSzam = document.getElementById("adag-szam");
+  var adagKiiras = document.getElementById("adag-kiiras");
+  var nezet = "adag";
+
+  // "adag (12 db)" típusú egységnél a darabszámot is arányosan írjuk ki
+  function adagSzoveg(db) {
+    var m = /^adag \((\d+) db\)$/.exec(r.adagEgyseg);
+    if (m) return db + " adag (" + Math.round(m[1] * db / r.adag) + " db)";
+    return db + " " + r.adagEgyseg;
+  }
+
+  function tapertekFrissit() {
+    var szorzo = nezet === "ossz" ? adag : 1;
+    ["kcal", "feherje", "szenhidrat", "zsir", "rost"].forEach(function (k) {
+      var el = hely.querySelector('[data-tap="' + k + '"]');
+      if (el) el.textContent = Math.round(t[k] * szorzo);
+    });
+    document.getElementById("tapertek-alcim").textContent = nezet === "ossz" ? "a teljes receptre: " + adagSzoveg(adag) : "1 adagra";
+    hely.querySelector(".kcal-kor").setAttribute("aria-label",
+      "Kalória: kb. " + Math.round(t.kcal * szorzo) + " kcal; energiaarány: fehérje " + pP + "%, szénhidrát " + pC + "%, zsír " + pF + "%");
+  }
+
+  function adagBeallit(uj) {
+    adag = Math.min(Math.max(uj, 1), MAX);
+    var szorzo = adag / r.adag;
+    hely.querySelectorAll(".hozzavalo__menny").forEach(function (el) {
+      var m = el.getAttribute("data-m");
+      el.textContent = m === "" ? "" : I.mennyiseg(parseFloat(m), el.getAttribute("data-e"), szorzo);
+    });
+    adagSzam.textContent = adagSzoveg(adag).replace(/ \(.*\)$/, "");
+    adagKiiras.textContent = adagSzoveg(adag);
+    minusz.disabled = adag <= 1;
+    plusz.disabled = adag >= MAX;
+    tapertekFrissit();
+  }
+  minusz.addEventListener("click", function () { adagBeallit(adag - 1); });
+  plusz.addEventListener("click", function () { adagBeallit(adag + 1); });
+
+  hely.querySelectorAll("[data-nezet]").forEach(function (g) {
+    g.addEventListener("click", function () {
+      nezet = g.getAttribute("data-nezet");
+      hely.querySelectorAll("[data-nezet]").forEach(function (x) { x.setAttribute("aria-pressed", String(x === g)); });
+      tapertekFrissit();
+    });
+  });
+
+  adagBeallit(r.adag);
 })();

@@ -42,4 +42,55 @@
     for (var i = 0; i < 3; i++) valasztott.push(RECEPTEK[(nap * 3 + i * 11) % RECEPTEK.length]);
     ajanlo.innerHTML = valasztott.map(function (r) { return I.kartyaHTML(r); }).join("");
   }
+
+  // --- Keresés: név, eredeti név, leírás, hozzávalók, konyha és étkezés alapján ---
+  var mezo = document.getElementById("kereso-mezo");
+  var talalatok = document.getElementById("talalatok");
+  var info = document.getElementById("talalat-info");
+  if (mezo && talalatok) {
+    // Minden recepthez előre összerakjuk a kereshető szöveget (ékezet nélkül, kisbetűvel)
+    var index = RECEPTEK.map(function (r) {
+      var n = I.nemzet(r.nemzet);
+      var szoveg = [r.nev, r.eredetiNev, r.leiras, n.nev, n.cim, I.etkezesNev(r.etkezes), r.nehezseg]
+        .concat(r.hozzavalok.map(function (h) { return h.nev || ""; })).join(" ");
+      return { r: r, szoveg: I.normal(szoveg) };
+    });
+
+    var keres = function () {
+      var szavak = I.normal(mezo.value).trim().split(/\s+/).filter(Boolean);
+      if (!szavak.length) {
+        talalatok.innerHTML = "";
+        info.textContent = "";
+        return;
+      }
+      var lista = index.filter(function (x) {
+        return szavak.every(function (sz) { return x.szoveg.indexOf(sz) !== -1; });
+      }).map(function (x) { return x.r; });
+
+      info.textContent = lista.length
+        ? lista.length + " recept felel meg a keresésnek."
+        : "";
+      talalatok.innerHTML = lista.length
+        ? lista.map(function (r) { return I.kartyaHTML(r); }).join("")
+        : '<div class="ures" style="grid-column:1/-1"><h3>Nincs találat</h3><p>Próbálj egy másik szót, például egy hozzávalót vagy egy konyha nevét.</p></div>';
+    };
+
+    var idozito;
+    mezo.addEventListener("input", function () {
+      clearTimeout(idozito);
+      idozito = setTimeout(keres, 120);
+    });
+    // Enterre ne töltse újra az oldalt
+    document.getElementById("kereso-urlap").addEventListener("submit", function (e) {
+      e.preventDefault();
+      keres();
+    });
+    document.querySelectorAll("[data-javaslat]").forEach(function (g) {
+      g.addEventListener("click", function () {
+        mezo.value = g.getAttribute("data-javaslat");
+        keres();
+        mezo.focus();
+      });
+    });
+  }
 })();

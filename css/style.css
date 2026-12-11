@@ -515,9 +515,22 @@ main:focus { outline: none; }
 .kartya__meta {
   display: flex;
   flex-wrap: wrap;
-  gap: .4rem;
+  gap: .35rem;
   margin-top: auto;
 }
+.kartya__meta .cimke { padding: .28rem .6rem; font-size: .78rem; gap: .3rem; }
+.kartya__meta .ikon { width: 1em; height: 1em; }
+/* Nehézség: három oszlop, a kitöltöttek száma a szint */
+.szint { display: inline-flex; align-items: flex-end; gap: 2px; height: 12px; }
+.szint i { display: block; width: 3px; border-radius: 2px; background: currentColor; opacity: .25; }
+.szint i:nth-child(1) { height: 5px; }
+.szint i:nth-child(2) { height: 8px; }
+.szint i:nth-child(3) { height: 12px; }
+.szint[data-szint="1"] i:nth-child(1),
+.szint[data-szint="2"] i:nth-child(-n+2),
+.szint[data-szint="3"] i { opacity: 1; }
+/* Szűk kártyán csak az oszlopok látszanak, a szöveg képernyőolvasónak megmarad */
+.racs--4 .szint__szoveg { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0, 0, 0, 0); }
 
 /* Kedvenc szív gomb a kártyán (a link fölött kell lennie) */
 .sziv {
@@ -698,6 +711,9 @@ main:focus { outline: none; }
 .kereso input::placeholder { color: var(--szin-halvany); }
 .kereso input:focus { outline: none; border-color: var(--szin-kiemelo); box-shadow: 0 0 0 4px var(--szin-kiemelo-halvany); }
 
+.kereso-javaslat { margin-bottom: 1.25rem; }
+.kereso-javaslat .szuro { min-height: 36px; padding: .35rem .9rem; font-size: .88rem; }
+.szakasz--kereses { background: var(--szin-felulet-2); }
 .talalat-info { color: var(--szin-halvany); font-size: .92rem; margin-bottom: 1.25rem; min-height: 1.5em; }
 
 .ures {
@@ -804,6 +820,26 @@ main:focus { outline: none; }
 }
 .tapertek__fej h2 { font-size: 1.45rem; margin: 0; }
 .tapertek__alcim { font-family: var(--betu-szoveg); font-size: .9rem; font-weight: 500; color: var(--szin-halvany); margin-left: .35rem; }
+.tapertek__jobb { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1rem; }
+.kapcsolo {
+  display: inline-flex;
+  padding: 3px;
+  border-radius: 999px;
+  background: var(--szin-felulet-2);
+}
+.kapcsolo button {
+  min-height: 34px;
+  padding: .3rem .85rem;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  font-size: .85rem;
+  font-weight: 500;
+  color: var(--szin-halvany);
+  cursor: pointer;
+  transition: background-color var(--atmenet), color var(--atmenet);
+}
+.kapcsolo button[aria-pressed="true"] { background: var(--szin-felulet); color: var(--szin-szoveg); box-shadow: var(--arnyek); }
 .tapertek__becsles {
   display: inline-flex;
   align-items: center;
@@ -1159,7 +1195,7 @@ main:focus { outline: none; }
   .lablec__racs { grid-template-columns: 1.3fr 1fr 1fr; gap: 3rem; }
 }
 
-@media (min-width: 1100px) {
+@media (min-width: 1180px) {
   .racs--4 { grid-template-columns: repeat(4, 1fr); gap: 1.5rem; }
 }
 

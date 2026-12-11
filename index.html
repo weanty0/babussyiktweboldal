@@ -75,6 +75,30 @@
       </div>
     </section>
 
+    <section class="szakasz szakasz--kereses" id="kereses" aria-labelledby="kereses-cim">
+      <div class="kontener">
+        <div class="szakasz__fej">
+          <span class="felcim">Keresés</span>
+          <h2 id="kereses-cim">Mit főznél ma?</h2>
+          <p>Keress ételnévre, hozzávalóra, konyhára vagy étkezésre, például: csirke, rizs, olasz, desszert.</p>
+        </div>
+        <form class="kereso" role="search" id="kereso-urlap">
+          <label class="sr-only" for="kereso-mezo">Keresés a receptek között</label>
+          <svg class="ikon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <input type="search" id="kereso-mezo" name="q" placeholder="Pl. csirke, paradicsom, japán…" autocomplete="off">
+        </form>
+        <div class="cimkesor kereso-javaslat" aria-label="Keresési javaslatok">
+          <button type="button" class="szuro" data-javaslat="csirke">csirke</button>
+          <button type="button" class="szuro" data-javaslat="tojás">tojás</button>
+          <button type="button" class="szuro" data-javaslat="rizs">rizs</button>
+          <button type="button" class="szuro" data-javaslat="csokoládé">csokoládé</button>
+          <button type="button" class="szuro" data-javaslat="desszert">desszert</button>
+        </div>
+        <p class="talalat-info" id="talalat-info" aria-live="polite"></p>
+        <div class="racs racs--4" id="talalatok"></div>
+      </div>
+    </section>
+
     <section class="szakasz szakasz--ajanlo" id="ajanlo" aria-labelledby="ajanlo-cim">
       <div class="kontener">
         <div class="szakasz__fej">

@@ -43,6 +43,19 @@ var Izatlasz = (function () {
     return o + " óra" + (p ? " " + p + " perc" : "");
   }
   function osszIdo(r) { return r.ido.elokeszites + r.ido.fozes; }
+  // Rövid alak a kártyákra, ahol kevés a hely (pl. "1 ó 10 p")
+  function idoRovid(perc) {
+    if (perc < 60) return perc + " perc";
+    var o = Math.floor(perc / 60), p = perc % 60;
+    return o + " ó" + (p ? " " + p + " p" : "");
+  }
+  // Nehézség három kis oszloppal; a szöveg képernyőolvasónak és egérrel rámutatva is elérhető
+  function nehezsegHTML(n) {
+    var szint = n === "Nehéz" ? 3 : n === "Közepes" ? 2 : 1;
+    return '<span class="cimke cimke--szint" title="Nehézség: ' + esc(n) + '">' +
+      '<span class="szint" data-szint="' + szint + '" aria-hidden="true"><i></i><i></i><i></i></span>' +
+      '<span class="sr-only">Nehézség: </span><span class="szint__szoveg">' + esc(n) + "</span></span>";
+  }
 
   // --- Mennyiségek kiírása (az adagszám-váltó is ezt használja) ---
   var TORT = { 0.25: "¼", 0.5: "½", 0.75: "¾" };
@@ -155,12 +168,46 @@ var Izatlasz = (function () {
         '<h3 class="kartya__cim"><a href="recept.html?id=' + encodeURIComponent(r.id) + '">' + esc(r.nev) + "</a></h3>" +
         '<p class="kartya__leiras">' + esc(r.leiras) + "</p>" +
         '<div class="kartya__meta">' +
-          '<span class="cimke">' + IKON.ora + esc(idoSzoveg(osszIdo(r))) + "</span>" +
-          '<span class="cimke">' + IKON.tuz + "kb. " + r.tapertek.kcal + " kcal</span>" +
-          '<span class="cimke">' + IKON.szint + esc(r.nehezseg) + "</span>" +
+          '<span class="cimke" title="Teljes idő: ' + esc(idoSzoveg(osszIdo(r))) + '">' + IKON.ora + esc(idoRovid(osszIdo(r))) + "</span>" +
+          '<span class="cimke">' + IKON.tuz + r.tapertek.kcal + " kcal</span>" +
+          nehezsegHTML(r.nehezseg) +
         "</div>" +
       "</div>" +
     "</article>";
+  }
+
+  // --- Kedvencek (a böngészőben, localStorage-ban tárolva) ---
+  var KULCS = "izatlasz-kedvencek";
+  function kedvencek() {
+    try {
+      var lista = JSON.parse(localStorage.getItem(KULCS) || "[]");
+      // Csak létező receptek maradjanak (pl. ha egy receptet törölnek az adatfájlból)
+      return Array.isArray(lista) ? lista.filter(function (id) { return recept(id); }) : [];
+    } catch (e) {
+      return [];
+    }
+  }
+  function kedvencMent(lista) {
+    try { localStorage.setItem(KULCS, JSON.stringify(lista)); } catch (e) { /* privát módban nem menthető */ }
+    document.dispatchEvent(new CustomEvent("kedvencek-valtozott"));
+  }
+  function kedvenc(id) { return kedvencek().indexOf(id) !== -1; }
+  function kedvencValt(id) {
+    var lista = kedvencek();
+    var i = lista.indexOf(id);
+    if (i === -1) lista.push(id); else lista.splice(i, 1);
+    kedvencMent(lista);
+    return i === -1;
+  }
+  function szivGombHTML(r) {
+    var be = kedvenc(r.id);
+    return '<button type="button" class="sziv" data-kedvenc="' + esc(r.id) + '" aria-pressed="' + be + '" ' +
+      'aria-label="' + esc(r.nev) + ' – kedvencekhez adás" title="Kedvencekhez">' + IKON.sziv + "</button>";
+  }
+
+  // --- Ékezet- és kisbetű-független kereséshez ---
+  function normal(s) {
+    return String(s).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
   }
 
   return {
@@ -176,6 +223,11 @@ var Izatlasz = (function () {
     receptKepHTML: receptKepHTML,
     nemzetKepHTML: nemzetKepHTML,
     kartyaHTML: kartyaHTML,
+    kedvencek: kedvencek,
+    kedvenc: kedvenc,
+    kedvencValt: kedvencValt,
+    szivGombHTML: szivGombHTML,
+    normal: normal,
     IKON: IKON
   };
 })();
@@ -226,6 +278,33 @@ var Izatlasz = (function () {
       temaFrissit();
     });
   }
+
+  // --- Kedvenc szív gombok (eseménydelegálás: a később kirajzolt kártyákon is működik) ---
+  document.addEventListener("click", function (e) {
+    var gomb = e.target.closest("[data-kedvenc]");
+    if (!gomb) return;
+    e.preventDefault();
+    Izatlasz.kedvencValt(gomb.getAttribute("data-kedvenc"));
+    gomb.classList.remove("pulzal");
+    void gomb.offsetWidth; // az animáció újraindításához
+    gomb.classList.add("pulzal");
+  });
+
+  // Minden szív gomb és a menü számlálója kövesse az állapotot
+  function kedvencFrissit() {
+    var lista = Izatlasz.kedvencek();
+    document.querySelectorAll("[data-kedvenc]").forEach(function (g) {
+      g.setAttribute("aria-pressed", String(lista.indexOf(g.getAttribute("data-kedvenc")) !== -1));
+    });
+    document.querySelectorAll("[data-kedvenc-szam]").forEach(function (sz) {
+      sz.textContent = lista.length;
+      sz.hidden = lista.length === 0;
+    });
+  }
+  document.addEventListener("kedvencek-valtozott", kedvencFrissit);
+  // Másik böngészőfülön történt változás
+  window.addEventListener("storage", function (e) { if (e.key === "izatlasz-kedvencek") kedvencFrissit(); });
+  kedvencFrissit();
 
   // --- Aktív menüpont jelölése (képernyőolvasónak is) ---
   var oldal = document.body.classList.contains("oldal-fooldal") ? "fooldal"

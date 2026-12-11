@@ -42,7 +42,18 @@
   </header>
 
   <main id="tartalom" tabindex="-1">
-    <!-- Az oldal tartalma a következő lépésekben kerül ide. -->
+    <noscript><p class="kontener" style="padding-top:2rem">Az oldal megjelenítéséhez engedélyezd a JavaScriptet a böngésződben.</p></noscript>
+    <section class="lapfej">
+      <div class="kontener">
+        <ol class="morzsa" aria-label="Morzsamenü"><li><a href="index.html">Főoldal</a></li><li aria-current="page">Kedvencek</li></ol>
+        <span class="felcim">Saját gyűjtemény</span>
+        <h1>Kedvenc receptjeid</h1>
+        <p class="lapfej__leiras">A szív ikonnal megjelölt receptek itt gyűlnek. A lista ebben a böngészőben tárolódik, nem kell hozzá regisztráció.</p>
+      </div>
+    </section>
+    <section class="kontener szakasz szakasz--kedvencek" aria-label="Kedvenc receptek">
+      <div class="racs racs--4" id="kedvenc-lista"></div>
+    </section>
   </main>
 
   <footer class="lablec">
@@ -76,5 +87,6 @@
   </footer>
   <script src="js/receptek.js" defer></script>
   <script src="js/kozos.js" defer></script>
+  <script src="js/kedvencek.js" defer></script>
 </body>
 </html>
