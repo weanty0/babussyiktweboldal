@@ -177,28 +177,120 @@ var Izatlasz = (function () {
   }
 
   // --- Kedvencek (a böngészőben, localStorage-ban tárolva) ---
+  // Az állapot egy térkép: { receptId: [1 = kedvenc / 0 = kivéve, időbélyeg] }.
+  // Az időbélyeg azért kell, mert fájlból megnyitva (file://) a Firefox minden HTML-fájlnak
+  // KÜLÖN localStorage-ot ad, így az oldalak nem látják egymás mentését. Ilyenkor az állapotot
+  // a linkek is továbbviszik (?k=...), és több forrás összefésülésekor mindig a legfrissebb
+  // változás győz, így egy régebbi oldalon tett módosítás sem írja felül a többit.
   var KULCS = "izatlasz-kedvencek";
-  function kedvencek() {
+  var NEV_ELOTAG = "izatlasz:";
+  var FAJLBOL = window.location.protocol === "file:";
+  var ID_MINTA = /^[a-z0-9-]{1,60}$/;
+
+  function tisztit(t) {
+    var ki = {};
+    if (!t || typeof t !== "object") return ki;
+    Object.keys(t).forEach(function (id) {
+      var e = t[id];
+      if (ID_MINTA.test(id) && Array.isArray(e) && (e[0] === 0 || e[0] === 1) && typeof e[1] === "number" && isFinite(e[1])) {
+        ki[id] = [e[0], e[1]];
+      }
+    });
+    return ki;
+  }
+  function ertelmez(szoveg) {
+    if (!szoveg) return {};
+    var x;
+    try { x = JSON.parse(szoveg); } catch (e) { return {}; }
+    if (Array.isArray(x)) {
+      // Régi formátum (sima azonosító-lista): átvesszük, időbélyeg nélkül (0 = legrégebbi)
+      var m = {};
+      x.forEach(function (id) { if (typeof id === "string" && ID_MINTA.test(id)) m[id] = [1, 0]; });
+      return m;
+    }
+    return x && x.v === 2 ? tisztit(x.t) : {};
+  }
+  function osszefesul(a, b) {
+    var ki = {}, id;
+    for (id in a) ki[id] = a[id];
+    for (id in b) if (!ki[id] || b[id][1] > ki[id][1]) ki[id] = b[id];
+    return ki;
+  }
+  // URL-be írható tömör alak: id.1.időbélyeg36~id.0.időbélyeg36
+  function urlAlak(t) {
+    return Object.keys(t).map(function (id) { return id + "." + t[id][0] + "." + t[id][1].toString(36); }).join("~");
+  }
+  function urlbol(szoveg) {
+    var t = {};
+    (szoveg || "").split("~").forEach(function (d) {
+      var r = d.split(".");
+      if (r.length === 3 && ID_MINTA.test(r[0]) && (r[1] === "0" || r[1] === "1")) {
+        var ido = parseInt(r[2], 36);
+        if (isFinite(ido)) t[r[0]] = [+r[1], ido];
+      }
+    });
+    return t;
+  }
+  function taroloOlvas() {
+    try { return ertelmez(localStorage.getItem(KULCS)); } catch (e) { return {}; }
+  }
+
+  var allapot = taroloOlvas();
+  if (FAJLBOL) {
+    // 1) a fül nevében (window.name) hagyott állapot, 2) a linkkel érkezett állapot
     try {
-      var lista = JSON.parse(localStorage.getItem(KULCS) || "[]");
-      // Csak létező receptek maradjanak (pl. ha egy receptet törölnek az adatfájlból)
-      return Array.isArray(lista) ? lista.filter(function (id) { return recept(id); }) : [];
-    } catch (e) {
-      return [];
+      if (window.name.indexOf(NEV_ELOTAG) === 0) allapot = osszefesul(allapot, ertelmez(window.name.slice(NEV_ELOTAG.length)));
+    } catch (e) { /* nem kötelező */ }
+    var kParam = /[?&]k=([^&#]*)/.exec(window.location.search);
+    if (kParam) {
+      allapot = osszefesul(allapot, urlbol(decodeURIComponent(kParam[1])));
+      // A címsorból eltávolítjuk, hogy könyvjelzőbe vagy megosztott linkbe ne kerüljön bele
+      try {
+        var tisztaKereses = window.location.search.replace(/([?&])k=[^&#]*&?/, "$1").replace(/[?&]$/, "");
+        history.replaceState(null, "", window.location.pathname + tisztaKereses + window.location.hash);
+      } catch (e) { /* régi böngésző: marad a paraméter, nem okoz hibát */ }
     }
   }
-  function kedvencMent(lista) {
-    try { localStorage.setItem(KULCS, JSON.stringify(lista)); } catch (e) { /* privát módban nem menthető */ }
+  function ment() {
+    var szoveg = JSON.stringify({ v: 2, t: allapot });
+    try { localStorage.setItem(KULCS, szoveg); } catch (e) { /* privát módban nem menthető */ }
+    if (FAJLBOL) { try { window.name = NEV_ELOTAG + szoveg; } catch (e) { /* nem kötelező */ } }
+  }
+  ment();
+
+  function kedvencek() {
+    // A hozzáadás sorrendjében, csak a ma is létező receptek
+    return Object.keys(allapot)
+      .filter(function (id) { return allapot[id][0] === 1 && recept(id); })
+      .sort(function (a, b) { return allapot[a][1] - allapot[b][1]; });
+  }
+  function kedvenc(id) { return !!(allapot[id] && allapot[id][0] === 1 && recept(id)); }
+  function kedvencValt(id) {
+    var lesz = !kedvenc(id);
+    // Az időbélyeg mindig nőjön, akkor is, ha a gép órája közben visszaállt
+    var max = 0;
+    for (var k in allapot) if (allapot[k][1] > max) max = allapot[k][1];
+    allapot[id] = [lesz ? 1 : 0, Math.max(Date.now(), max + 1)];
+    ment();
+    document.dispatchEvent(new CustomEvent("kedvencek-valtozott"));
+    return lesz;
+  }
+  // Másik böngészőfülön történt változás
+  function kulsoValtozas() {
+    allapot = osszefesul(allapot, taroloOlvas());
     document.dispatchEvent(new CustomEvent("kedvencek-valtozott"));
   }
-  function kedvenc(id) { return kedvencek().indexOf(id) !== -1; }
-  function kedvencValt(id) {
-    var lista = kedvencek();
-    var i = lista.indexOf(id);
-    if (i === -1) lista.push(id); else lista.splice(i, 1);
-    kedvencMent(lista);
-    return i === -1;
+  // Fájlból megnyitva a belső linkek viszik tovább az állapotot a következő oldalnak
+  function linkkelVisz(href) {
+    if (!FAJLBOL || !/^[a-z0-9-]+\.html(\?|#|$)/i.test(href)) return href;
+    var hash = "", i = href.indexOf("#");
+    if (i !== -1) { hash = href.slice(i); href = href.slice(0, i); }
+    href = href.replace(/([?&])k=[^&]*&?/, "$1").replace(/[?&]$/, "");
+    var k = urlAlak(allapot);
+    if (!k) return href + hash;
+    return href + (href.indexOf("?") === -1 ? "?" : "&") + "k=" + encodeURIComponent(k) + hash;
   }
+
   function szivGombHTML(r) {
     var be = kedvenc(r.id);
     return '<button type="button" class="sziv" data-kedvenc="' + esc(r.id) + '" aria-pressed="' + be + '" ' +
@@ -226,6 +318,9 @@ var Izatlasz = (function () {
     kedvencek: kedvencek,
     kedvenc: kedvenc,
     kedvencValt: kedvencValt,
+    kulsoValtozas: kulsoValtozas,
+    linkkelVisz: linkkelVisz,
+    KEDVENC_KULCS: KULCS,
     szivGombHTML: szivGombHTML,
     normal: normal,
     IKON: IKON
@@ -303,8 +398,21 @@ var Izatlasz = (function () {
   }
   document.addEventListener("kedvencek-valtozott", kedvencFrissit);
   // Másik böngészőfülön történt változás
-  window.addEventListener("storage", function (e) { if (e.key === "izatlasz-kedvencek") kedvencFrissit(); });
+  window.addEventListener("storage", function (e) { if (e.key === Izatlasz.KEDVENC_KULCS) Izatlasz.kulsoValtozas(); });
+  // A "Vissza" gombbal gyorsítótárból visszatöltött oldal is a friss állapotot mutassa
+  window.addEventListener("pageshow", function (e) { if (e.persisted) Izatlasz.kulsoValtozas(); });
   kedvencFrissit();
+
+  // Fájlból megnyitva a belső linkre kattintáskor hozzáfűzzük a kedvencek állapotát
+  function linkAtir(e) {
+    var a = e.target.closest && e.target.closest("a[href]");
+    if (!a) return;
+    var href = a.getAttribute("href");
+    var uj = Izatlasz.linkkelVisz(href);
+    if (uj !== href) a.setAttribute("href", uj);
+  }
+  document.addEventListener("click", linkAtir, true);
+  document.addEventListener("auxclick", linkAtir, true);
 
   // --- Aktív menüpont jelölése (képernyőolvasónak is) ---
   var oldal = document.body.classList.contains("oldal-fooldal") ? "fooldal"

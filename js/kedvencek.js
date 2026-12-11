@@ -19,6 +19,5 @@
 
   // Ha itt veszik ki a szívet, a kártya azonnal tűnjön el a listából
   document.addEventListener("kedvencek-valtozott", rajzol);
-  window.addEventListener("storage", function (e) { if (e.key === "izatlasz-kedvencek") rajzol(); });
   rajzol();
 })();
