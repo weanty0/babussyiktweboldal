@@ -503,6 +503,8 @@ main:focus { outline: none; }
 .kartya__cim a { color: var(--szin-szoveg); text-decoration: none; }
 .kartya__cim a::after { content: ""; position: absolute; inset: 0; z-index: 1; }
 .kartya__cim a:focus-visible { outline: none; }
+/* Billentyűzetes fókusznál az egész kártya kap keretet (a link ráfeszített rétegén) */
+.kartya__cim a:focus-visible::after { outline: 3px solid var(--szin-kiemelo); outline-offset: -3px; border-radius: var(--kerekites); }
 .kartya__leiras {
   color: var(--szin-halvany);
   font-size: .93rem;
@@ -623,8 +625,8 @@ main:focus { outline: none; }
 /* ---------- Nemzetkártyák ---------- */
 .nemzet-racs {
   display: grid;
-  grid-template-columns: 1fr;
-  gap: 1.25rem;
+  grid-template-columns: repeat(2, 1fr);
+  gap: .85rem;
 }
 .nemzet-kartya {
   position: relative;
@@ -637,7 +639,7 @@ main:focus { outline: none; }
   transition: transform var(--atmenet), box-shadow var(--atmenet);
 }
 .nemzet-kartya:hover { color: #fff; transform: translateY(-4px); box-shadow: var(--arnyek-nagy); }
-.nemzet-kartya .kep { aspect-ratio: 16 / 11; transition: transform 700ms cubic-bezier(.2, .7, .2, 1); }
+.nemzet-kartya .kep { aspect-ratio: 3 / 4; transition: transform 700ms cubic-bezier(.2, .7, .2, 1); }
 .nemzet-kartya .kep::before { width: 48%; }
 .nemzet-kartya:hover .kep { transform: scale(1.05); }
 .nemzet-kartya__retes {
@@ -647,11 +649,11 @@ main:focus { outline: none; }
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
-  padding: 1.25rem 1.35rem;
+  padding: 1rem;
   background: linear-gradient(to top, rgba(20, 14, 10, .78) 0%, rgba(20, 14, 10, .25) 45%, transparent 70%);
 }
 .nemzet-kartya__zaszlo {
-  font-size: .72rem;
+  font-size: .62rem;
   font-weight: 600;
   letter-spacing: .16em;
   text-transform: uppercase;
@@ -659,7 +661,7 @@ main:focus { outline: none; }
 }
 .nemzet-kartya__nev {
   font-family: var(--betu-cim);
-  font-size: 1.75rem;
+  font-size: 1.3rem;
   font-weight: 600;
   line-height: 1.1;
   margin: .15rem 0 .35rem;
@@ -675,7 +677,7 @@ main:focus { outline: none; }
 .nemzet-kartya__nyil {
   display: grid;
   place-items: center;
-  width: 34px; height: 34px;
+  width: 30px; height: 30px;
   border-radius: 50%;
   background: rgba(255, 255, 255, .18);
   transition: background-color var(--atmenet), transform var(--atmenet);
@@ -804,7 +806,7 @@ main:focus { outline: none; }
 .tapertek {
   display: grid;
   gap: 1.5rem;
-  padding: 1.5rem;
+  padding: 1.25rem;
   margin-bottom: 3rem;
   border-radius: var(--kerekites);
   background: var(--szin-felulet);
@@ -849,8 +851,9 @@ main:focus { outline: none; }
 }
 .tapertek__kaloria {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 1.25rem;
+  gap: 1rem 1.25rem;
 }
 .kcal-kor {
   --p: 0;
@@ -883,7 +886,7 @@ main:focus { outline: none; }
   font-variant-numeric: tabular-nums;
 }
 .kcal-kor__ertek span { font-size: .8rem; color: var(--szin-halvany); }
-.tapertek__magyarazat { font-size: .92rem; color: var(--szin-halvany); margin: 0; }
+.tapertek__magyarazat { flex: 1 1 220px; font-size: .9rem; color: var(--szin-halvany); margin: 0; }
 
 .makrok { display: grid; gap: .9rem; margin: 0; padding: 0; list-style: none; }
 .makro__sor {
@@ -928,7 +931,7 @@ main:focus { outline: none; }
   padding-bottom: 4rem;
 }
 .panel {
-  padding: 1.5rem;
+  padding: 1.25rem;
   border-radius: var(--kerekites);
   background: var(--szin-felulet);
   border: 1px solid var(--szin-keret);
@@ -1029,8 +1032,8 @@ main:focus { outline: none; }
   counter-increment: lepes;
   position: relative;
   display: grid;
-  grid-template-columns: 2.75rem 1fr;
-  gap: 1rem;
+  grid-template-columns: 2.5rem 1fr;
+  gap: .85rem;
   padding-block: 1.1rem;
   border-bottom: 1px solid var(--szin-keret);
 }
@@ -1039,7 +1042,7 @@ main:focus { outline: none; }
   content: counter(lepes);
   display: grid;
   place-items: center;
-  width: 2.75rem; height: 2.75rem;
+  width: 2.5rem; height: 2.5rem;
   border-radius: 50%;
   background: var(--szin-kiemelo-halvany);
   color: var(--szin-kiemelo);
@@ -1047,7 +1050,7 @@ main:focus { outline: none; }
   font-weight: 700;
   font-size: 1.2rem;
 }
-.lepes p { margin: .45rem 0 0; }
+.lepes p { margin: .35rem 0 0; }
 
 .tipp {
   display: flex;
@@ -1137,9 +1140,23 @@ main:focus { outline: none; }
 /* =========================================================
    Nagyobb képernyők
    ========================================================= */
+/* Nagyon keskeny telefonon (pl. 320 px) a hero gombjai teljes szélességűek */
+@media (max-width: 380px) {
+  .hero__gombok .gomb { width: 100%; }
+  .nemzet-racs { grid-template-columns: 1fr; }
+  .nemzet-kartya .kep { aspect-ratio: 16 / 10; }
+  .nemzet-kartya__nev { font-size: 1.5rem; }
+}
+
 @media (min-width: 600px) {
   .racs { grid-template-columns: repeat(2, 1fr); }
-  .nemzet-racs { grid-template-columns: repeat(2, 1fr); }
+  .nemzet-racs { gap: 1.25rem; }
+  .nemzet-kartya__retes { padding: 1.25rem 1.35rem; }
+  .nemzet-kartya__nev { font-size: 1.6rem; }
+  .nemzet-kartya__zaszlo { font-size: .7rem; }
+  .panel, .tapertek { padding: 1.5rem; }
+  .lepes { grid-template-columns: 2.75rem 1fr; gap: 1rem; }
+  .lepes::before { width: 2.75rem; height: 2.75rem; }
   .lablec__racs { grid-template-columns: 1fr 1fr; }
 }
 
@@ -1177,7 +1194,7 @@ main:focus { outline: none; }
 
   .racs { grid-template-columns: repeat(3, 1fr); gap: 1.75rem; }
   .nemzet-racs { grid-template-columns: repeat(4, 1fr); }
-  .nemzet-kartya .kep { aspect-ratio: 3 / 4; }
+  .nemzet-kartya__nev { font-size: 1.75rem; }
 
   .lapfej { padding-block: 3.5rem 3rem; }
   .lapfej__racs { grid-template-columns: 1.1fr 1fr; gap: 3.5rem; }
@@ -1217,7 +1234,7 @@ main:focus { outline: none; }
   }
   body { font-size: 11pt; background: #fff; color: #000; }
   .fejlec, .lablec, .ugras, .recept-gombok, .adagolo, .tovabbi, .sziv,
-  .recept-fej .kep, .morzsa, .nincs-nyomtatas { display: none !important; }
+  .recept-fej .kep, .morzsa, .kapcsolo, .panel__megjegyzes, .nincs-nyomtatas { display: none !important; }
   .kontener { max-width: none; padding: 0; }
   .recept-fej, .recept-fej__racs { display: block; padding: 0 0 1rem; }
   h1 { font-size: 24pt; }
