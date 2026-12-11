@@ -42,7 +42,49 @@
   </header>
 
   <main id="tartalom" tabindex="-1">
-    <!-- Az oldal tartalma a következő lépésekben kerül ide. -->
+    <noscript><p class="kontener" style="padding-top:2rem">Az oldal megjelenítéséhez engedélyezd a JavaScriptet a böngésződben.</p></noscript>
+
+    <section class="hero" aria-labelledby="hero-cim">
+      <div class="kontener hero__racs">
+        <div>
+          <span class="felcim">8 konyha · 32 recept</span>
+          <h1 class="hero__cim" id="hero-cim">A világ konyhája, <em>egy asztalnál.</em></h1>
+          <p class="hero__szoveg">Hiteles receptek nyolc ország konyhájából, reggelitől a desszertig. Pontos hozzávalók, érthető lépések és becsült tápérték minden ételhez.</p>
+          <div class="hero__gombok">
+            <a class="gomb gomb--fo" href="#konyhak">Konyhák felfedezése</a>
+            <a class="gomb gomb--masod" href="#kereses">Recept keresése</a>
+          </div>
+          <ul class="hero__szamok">
+            <li><strong>8</strong><span>nemzet</span></li>
+            <li><strong>32</strong><span>recept</span></li>
+            <li><strong>4</strong><span>étkezés</span></li>
+          </ul>
+        </div>
+        <div class="hero__kollazs" id="hero-kollazs"></div>
+      </div>
+    </section>
+
+    <section class="szakasz" id="konyhak" aria-labelledby="konyhak-cim">
+      <div class="kontener">
+        <div class="szakasz__fej">
+          <span class="felcim">Válassz konyhát</span>
+          <h2 id="konyhak-cim">Nyolc nemzet ízei</h2>
+          <p>Minden konyhából egy jellegzetes reggeli, ebéd, vacsora és desszert.</p>
+        </div>
+        <div class="nemzet-racs" id="nemzet-racs"></div>
+      </div>
+    </section>
+
+    <section class="szakasz szakasz--ajanlo" id="ajanlo" aria-labelledby="ajanlo-cim">
+      <div class="kontener">
+        <div class="szakasz__fej">
+          <span class="felcim">Mai ajánlat</span>
+          <h2 id="ajanlo-cim">A nap receptjei</h2>
+          <p>Minden nap három másik ételt ajánlunk a gyűjteményből.</p>
+        </div>
+        <div class="racs" id="ajanlo-racs"></div>
+      </div>
+    </section>
   </main>
 
   <footer class="lablec">
@@ -74,6 +116,8 @@
       <a href="#tartalom" class="lablec__fel">Vissza a tetejére ↑</a>
     </div>
   </footer>
+  <script src="js/receptek.js" defer></script>
   <script src="js/kozos.js" defer></script>
+  <script src="js/fooldal.js" defer></script>
 </body>
 </html>
