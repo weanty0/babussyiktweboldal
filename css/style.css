@@ -474,6 +474,7 @@ main:focus { outline: none; }
   transition: transform var(--atmenet), box-shadow var(--atmenet), border-color var(--atmenet);
 }
 .kartya:hover { transform: translateY(-4px); box-shadow: var(--arnyek-nagy); }
+.racs--4 .kartya__cim { font-size: 1.2rem; }
 .kartya:focus-within { border-color: var(--szin-kiemelo); }
 
 .kartya .kep { transition: transform 600ms cubic-bezier(.2, .7, .2, 1); }
@@ -729,23 +730,6 @@ main:focus { outline: none; }
 .lapfej__racs { display: grid; gap: 2rem; align-items: center; }
 .lapfej__leiras { font-size: 1.08rem; color: var(--szin-halvany); max-width: 560px; }
 .lapfej .kep { border-radius: var(--kerekites); box-shadow: var(--arnyek-nagy); }
-
-.etkezes-csoport { margin-bottom: 3rem; }
-.etkezes-csoport__cim {
-  display: flex;
-  align-items: baseline;
-  gap: .75rem;
-  padding-bottom: .75rem;
-  margin-bottom: 1.5rem;
-  border-bottom: 1px solid var(--szin-keret);
-  font-size: 1.6rem;
-}
-.etkezes-csoport__cim small {
-  font-family: var(--betu-szoveg);
-  font-size: .85rem;
-  font-weight: 500;
-  color: var(--szin-halvany);
-}
 
 /* ---------- Receptoldal ---------- */
 .recept-fej { padding-block: 2rem 2.5rem; }
@@ -1028,6 +1012,19 @@ main:focus { outline: none; }
 }
 .tipp strong { color: var(--szin-kiemelo); }
 
+/* Címkék sora (jellemző alapanyagok, további konyhák) */
+.cimkesor {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.cimkesor .cimke { background: var(--szin-kiemelo-halvany); color: var(--szin-szoveg); }
+.tovabbi__cim { font-size: 1.5rem; margin-bottom: 1.25rem; }
+[hidden] { display: none !important; }
+
 /* "Ugyanebből a konyhából" */
 .tovabbi { padding-block: 3rem 4rem; border-top: 1px solid var(--szin-keret); }
 
@@ -1150,8 +1147,8 @@ main:focus { outline: none; }
   .lablec__racs { grid-template-columns: 1.3fr 1fr 1fr; gap: 3rem; }
 }
 
-@media (min-width: 1200px) {
-  .racs--4 { grid-template-columns: repeat(4, 1fr); }
+@media (min-width: 1100px) {
+  .racs--4 { grid-template-columns: repeat(4, 1fr); gap: 1.5rem; }
 }
 
 /* =========================================================
