@@ -1226,6 +1226,28 @@ main:focus { outline: none; }
 }
 .tipp strong { color: var(--szin-kiemelo); }
 
+/* Nemzeti bevezető */
+.bevezeto {
+  position: relative;
+  margin: 0 0 2.5rem;
+  padding: 1.5rem 1.5rem 1.5rem 1.75rem;
+  border-radius: var(--kerekites);
+  background: var(--szin-felulet);
+  border: 1px solid var(--szin-keret);
+}
+.bevezeto::before {
+  content: "";
+  position: absolute; left: 0; top: 1.25rem; bottom: 1.25rem;
+  width: 4px; border-radius: 0 4px 4px 0;
+  background: var(--szin-kiemelo);
+}
+.bevezeto__cim { font-size: 1.35rem; margin-bottom: .5rem; }
+.bevezeto__szoveg { margin: 0; font-size: 1.02rem; line-height: 1.75; max-width: 75ch; }
+@media (min-width: 900px) {
+  .bevezeto { padding: 2rem 2.5rem; }
+  .bevezeto__szoveg { font-family: var(--betu-cim); font-size: 1.15rem; }
+}
+
 /* Címkék sora (jellemző alapanyagok, további konyhák) */
 .cimkesor {
   display: flex;

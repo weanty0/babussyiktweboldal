@@ -56,7 +56,8 @@ var NEMZETEK = [
     "leiras": "Paprika, hagyma és lassú főzés: a magyar konyha bőséges, laktató és mélyen fűszeres. Gazdag levesek, szaftos paprikás ételek és édes tészták hazája.",
     "jellemzo": ["pirospaprika", "vöröshagyma", "tejföl", "kömény"],
     "k1": "#b5432b",
-    "k2": "#6e1f14"
+    "k2": "#6e1f14",
+    "bevezeto": "A magyar konyha alapja a zsíron vagy olajon párolt vöröshagyma és a bőven használt édes pirospaprika, amely a gulyásnak és a paprikásnak színt és ízt ad. Jellemzők a laktató levesek, a lassan párolt húsételek, a tejföl és a túró, valamint a lisztes tészták, például a nokedli, a csipetke és a palacsinta. A fűszerezést gyakran kömény, majoránna és fokhagyma egészíti ki."
   },
   {
     "id": "olasz",
@@ -66,7 +67,8 @@ var NEMZETEK = [
     "leiras": "Kevés, de kiváló alapanyag: olívaolaj, érett paradicsom, tészta és parmezán. Az olasz konyha az egyszerűség művészete.",
     "jellemzo": ["olívaolaj", "parmezán", "bazsalikom", "tészta"],
     "k1": "#7d8b35",
-    "k2": "#34411a"
+    "k2": "#34411a",
+    "bevezeto": "Az olasz konyha régiónként nagyon eltér, de mindenütt közös benne a kevés, kiváló minőségű alapanyag tisztelete. Északon a vaj, a rizs és a sajtok, délen az olívaolaj, a paradicsom és a száraztészta a meghatározó. Jellegzetes alapanyagai a parmezán, a pecorino, a bazsalikom, a fokhagyma és a guanciale."
   },
   {
     "id": "francia",
@@ -76,7 +78,8 @@ var NEMZETEK = [
     "leiras": "Vaj, bor és technika. A francia konyha adta a világnak a főzés alapszabályait, a tökéletes omlettől a lassan párolt raguig.",
     "jellemzo": ["vaj", "bor", "tejszín", "fűszernövények"],
     "k1": "#6b5a8e",
-    "k2": "#2e2547"
+    "k2": "#2e2547",
+    "bevezeto": "A francia konyha a klasszikus főzéstechnikák iskolája: mártások, lassú párolás, vízfürdőben sütés és a tökéletesre kevert omlett. Jellemző a vaj, a tejszín, a bor és a friss fűszernövények (petrezselyem, kakukkfű, tárkony) használata. A régiók konyhái is eltérnek: Burgundia borban párolt ételei egészen mások, mint Lotaringia tojásos-szalonnás pitéi."
   },
   {
     "id": "gorog",
@@ -86,7 +89,8 @@ var NEMZETEK = [
     "leiras": "Olívaolaj, citrom, oregánó és feta: napfényes, egyszerű és egészséges ízek a Földközi-tenger partjáról.",
     "jellemzo": ["olívaolaj", "feta", "oregánó", "citrom"],
     "k1": "#2f6f9e",
-    "k2": "#163954"
+    "k2": "#163954",
+    "bevezeto": "A görög konyha a mediterrán étrend egyik legismertebb képviselője: sok zöldség, hüvelyes, olívaolaj és friss citrom. Jellegzetes a feta, a joghurt, az oregánó és a kapor, valamint a grillezett húsok és a rétegezett, sütőben sült ételek. Az édességek gyakran filotésztából, dióból és mézes szirupból készülnek."
   },
   {
     "id": "spanyol",
@@ -96,7 +100,8 @@ var NEMZETEK = [
     "leiras": "Sáfrány, füstölt paprika és olívaolaj. A spanyol konyha a közös étkezések, a tapasok és a nagy serpenyős ételek konyhája.",
     "jellemzo": ["sáfrány", "füstölt paprika", "olívaolaj", "sonka"],
     "k1": "#c27f1a",
-    "k2": "#7a3d0e"
+    "k2": "#7a3d0e",
+    "bevezeto": "A spanyol konyha a közös étkezésre épül: tapasok, nagy serpenyőben készülő rizsételek és egyszerű, de gondosan elkészített fogások. Meghatározó az olívaolaj, a fokhagyma, a füstölt pirospaprika (pimentón) és a sáfrány. Világhírűek a sonkái, például a jamón serrano."
   },
   {
     "id": "mexikoi",
@@ -106,7 +111,8 @@ var NEMZETEK = [
     "leiras": "Kukorica, bab, csili és friss koriander: élénk, savanykás és csípős ízek, ahol szinte minden a tortilla köré épül.",
     "jellemzo": ["kukorica", "csili", "lime", "koriander"],
     "k1": "#2f8a6d",
-    "k2": "#134335"
+    "k2": "#134335",
+    "bevezeto": "A mexikói konyha ősi alapja a kukorica, a bab és a csili, amelyekhez a spanyol hódítás után a sertéshús, a sajt és új fűszerek is társultak. A kukoricából készült tortilla szinte minden étkezés része. Jellemzők a friss salsák, a lime, a koriander, valamint a szárított csilikből és tomatillóból készült szószok."
   },
   {
     "id": "japan",
@@ -116,7 +122,8 @@ var NEMZETEK = [
     "leiras": "Umami, egyensúly és évszakok. A japán konyha a dasi, a szójaszósz és a rizs tiszta, finom harmóniájára épül.",
     "jellemzo": ["dasi", "szójaszósz", "mirin", "rizs"],
     "k1": "#a33a4b",
-    "k2": "#4a1620"
+    "k2": "#4a1620",
+    "bevezeto": "A japán konyha az évszakokhoz igazodó, letisztult ízekre és az umamira épül. Sok étel alapja a dasi (kombu tengeri alga és szárított bonitó főzete), a szójaszósz, a mirin és a rizs. Fontos a tálalás is: kis adagok, egymást kiegészítő ízek és textúrák egy étkezésen belül."
   },
   {
     "id": "indiai",
@@ -126,7 +133,8 @@ var NEMZETEK = [
     "leiras": "Pirított fűszerek, gyömbér és ghí. Az indiai konyha rétegzett, illatos ízei régiónként is egészen mások.",
     "jellemzo": ["garam masala", "gyömbér", "kurkuma", "ghí"],
     "k1": "#c8601b",
-    "k2": "#7a2a0d"
+    "k2": "#7a2a0d",
+    "bevezeto": "Az indiai konyha régiónként nagyon eltérő, de mindenütt meghatározó a fűszerek rétegzése: az egész fűszereket olajban vagy ghíben pirítják, majd őrölt keverékeket, például garam masalát adnak hozzá. Gyakoriak a hüvelyesek (csicseriborsó, lencse), a rizs és a lepények (paratha, naan), és sok a vegetáriánus étel. Jellegzetes alapanyagai a gyömbér, a fokhagyma, a kurkuma, a koriander és a joghurt."
   }
 ];
 

@@ -36,6 +36,11 @@
     "</div>" + I.nemzetKepHTML(n, "kep--16x9", true) + "</div>" +
     "</div></section>";
 
+  // --- Bevezető a konyháról ---
+  html += '<section class="kontener" aria-labelledby="bevezeto-cim"><div class="bevezeto">' +
+    '<h2 class="bevezeto__cim" id="bevezeto-cim">A ' + I.esc(n.nev.toLowerCase()) + " konyháról</h2>" +
+    '<p class="bevezeto__szoveg">' + I.esc(n.bevezeto) + "</p></div></section>";
+
   // --- Szűrőgombok ---
   html += '<section class="kontener" aria-labelledby="receptek-cim">' +
     '<h2 class="sr-only" id="receptek-cim">Receptek</h2>' +
