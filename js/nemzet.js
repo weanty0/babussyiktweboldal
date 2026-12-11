@@ -31,6 +31,8 @@
       '<ul class="cimkesor" aria-label="Jellemző alapanyagok">' +
         n.jellemzo.map(function (j) { return '<li class="cimke">' + I.esc(j) + "</li>"; }).join("") +
       "</ul>" +
+      '<button type="button" class="gomb gomb--masod gomb--kicsi lapfej__gomb" data-mit-fozzek data-nemzet="' + I.esc(n.id) + '">' +
+        '<span aria-hidden="true">🎲</span> Mit főzzek ' + I.esc(n.nev.toLowerCase()) + " konyhából?</button>" +
     "</div>" + I.nemzetKepHTML(n, "kep--16x9", true) + "</div>" +
     "</div></section>";
 

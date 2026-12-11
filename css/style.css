@@ -1434,6 +1434,40 @@ main:focus { outline: none; }
 .tervezo__lista label { font-weight: 600; font-size: .92rem; }
 .gomb--tiltott { opacity: .45; cursor: not-allowed; }
 
+/* ---------- "Mit főzzek?" ablak ---------- */
+.mitfozzek {
+  width: min(560px, calc(100vw - 2rem));
+  max-height: calc(100vh - 2rem);
+  padding: 1.25rem;
+  border: 1px solid var(--szin-keret);
+  border-radius: var(--kerekites);
+  background: var(--szin-hatter);
+  color: var(--szin-szoveg);
+  box-shadow: var(--arnyek-nagy);
+}
+.mitfozzek[open] { animation: beuszik 250ms cubic-bezier(.2, .7, .2, 1); }
+.mitfozzek::backdrop { background: rgba(20, 14, 10, .55); -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px); }
+.mitfozzek__fej { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+.mitfozzek__fej h2 { margin: 0; font-size: 1.6rem; }
+.mitfozzek__lead { color: var(--szin-halvany); margin: .25rem 0 1rem; font-size: .95rem; }
+.mitfozzek__szurok { grid-template-columns: repeat(3, 1fr); gap: .6rem; }
+.mitfozzek__eredmeny { margin: 1rem 0; }
+.mitfozzek__eredmeny .kartya { flex-direction: row; }
+.mitfozzek__eredmeny .kartya__kep { width: 38%; flex-shrink: 0; }
+.mitfozzek__eredmeny .kartya__kep .kep { height: 100%; aspect-ratio: auto; }
+.mitfozzek__eredmeny .kartya__kep .kep__felirat { font-size: 1rem; }
+.mitfozzek__eredmeny .kartya__torzs { padding: 1rem; }
+.mitfozzek__eredmeny .kartya:hover { transform: none; }
+.mitfozzek__db { font-size: .85rem; color: var(--szin-halvany); margin: 0 0 .5rem; }
+.mitfozzek__lab { display: flex; justify-content: flex-end; }
+.lapfej__gomb { margin-top: 1.25rem; }
+@media (max-width: 480px) {
+  .mitfozzek__szurok { grid-template-columns: 1fr; }
+  .mitfozzek__eredmeny .kartya { flex-direction: column; }
+  .mitfozzek__eredmeny .kartya__kep { width: 100%; }
+  .mitfozzek__eredmeny .kartya__kep .kep { aspect-ratio: 16 / 9; }
+}
+
 /* "Ugyanebből a konyhából" */
 .tovabbi { padding-block: 3rem 4rem; border-top: 1px solid var(--szin-keret); }
 
