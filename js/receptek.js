@@ -720,8 +720,8 @@ var RECEPTEK = [
       "Először a szirupot főzd meg: a cukrot, a vizet, a fahéjrudat és a citromhéjat forrald 10 percig, majd keverd bele a mézet és a citromlevet. Hagyd teljesen kihűlni.",
       "Melegítsd elő a sütőt 170 °C-ra. Keverd össze a diót, a pisztáciát, a fahéjat és a cukrot.",
       "Kend ki vajjal egy kb. 25×35 cm-es tepsit. Rakj bele 8 lap filotésztát, mindegyiket vékonyan megkenve olvasztott vajjal.",
-      "Szórd rá a diós töltelék harmadát, majd rakj rá 4 vajazott lapot. Ismételd meg még kétszer.",
-      "A tetejére rakd a maradék lapokat (kb. 8), egyenként megvajazva, a legfelsőt is alaposan kend meg.",
+      "Szórd rá a diós töltelék harmadát, és rakj rá 4 vajazott lapot. Ismételd meg még egyszer, majd szórd rá a töltelék utolsó harmadát.",
+      "A tetejére rakd a maradék lapokat (kb. 8), egyenként megvajazva, a legfelsőt is alaposan kend meg. Összesen kb. 24 lap kerül a tepsibe.",
       "Éles késsel vágd fel a baklavát rombuszokra vagy négyzetekre egészen a tepsi aljáig, még sütés előtt.",
       "Süsd 45–50 percig, amíg mélyen aranybarna és ropogós.",
       "A forró baklavára öntsd rá a hideg szirupot, és hagyd legalább 4 órán át (legjobb egy éjszakán át) állni, letakarás nélkül."
