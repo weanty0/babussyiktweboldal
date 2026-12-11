@@ -434,8 +434,8 @@ var Izatlasz = (function () {
   document.addEventListener("auxclick", linkAtir, true);
 
   // --- Aktív menüpont jelölése (képernyőolvasónak is) ---
-  var oldal = document.body.classList.contains("oldal-fooldal") ? "fooldal"
-    : document.body.classList.contains("oldal-kedvencek") ? "kedvencek" : null;
+  var oldalMatch = /oldal-(kedvencek|bevasarlas|tervezo)/.exec(document.body.className);
+  var oldal = oldalMatch ? oldalMatch[1] : null;
   if (oldal) {
     var aktiv = document.querySelector('.fomenu a[data-oldal="' + oldal + '"]');
     if (aktiv) aktiv.setAttribute("aria-current", "page");

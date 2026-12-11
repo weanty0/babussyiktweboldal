@@ -1333,6 +1333,67 @@ main:focus { outline: none; }
   .fozes__nav { flex: 1; min-width: 0; }
 }
 
+/* ---------- Bevásárlólista ---------- */
+.bv { display: grid; gap: 1.5rem; padding-bottom: 4rem; align-items: start; }
+.bv-recept-lista { list-style: none; margin: 0 0 1rem; padding: 0; }
+.bv-ures { color: var(--szin-halvany); font-size: .95rem; padding: .5rem 0 1rem; }
+.bv-recept {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  align-items: center;
+  gap: .6rem;
+  padding: .7rem 0;
+  border-bottom: 1px solid var(--szin-keret);
+}
+.bv-recept__nev a { color: var(--szin-szoveg); font-weight: 600; text-decoration: none; }
+.bv-recept__nev a:hover { color: var(--szin-kiemelo); }
+.bv-recept__nev small { display: block; color: var(--szin-halvany); font-size: .8rem; }
+.adagolo--kicsi button { width: 34px; height: 34px; font-size: 1rem; }
+.adagolo--kicsi output { min-width: 4.5rem; font-size: .85rem; }
+.bv-hozzaad { display: flex; gap: .5rem; margin-bottom: .75rem; }
+.bv-hozzaad .valaszto { flex: 1; }
+.bv-gombok { display: flex; flex-wrap: wrap; gap: .5rem; }
+.bv-csoport { margin-bottom: 1.25rem; }
+.bv-csoport h3 {
+  margin: 0 0 .25rem;
+  font-family: var(--betu-szoveg);
+  font-size: .78rem;
+  font-weight: 600;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--szin-kiemelo);
+}
+.bv-csoport ul { list-style: none; margin: 0; padding: 0; }
+.bv-tetel { display: flex; align-items: flex-start; gap: .5rem; border-bottom: 1px solid var(--szin-keret); }
+.bv-tetel label { flex: 1; display: flex; align-items: flex-start; gap: .8rem; padding: .6rem 0; cursor: pointer; }
+.bv-tetel input {
+  appearance: none; -webkit-appearance: none;
+  flex-shrink: 0; display: grid; place-items: center;
+  width: 22px; height: 22px; margin: .1rem 0 0;
+  border: 1.5px solid var(--szin-halvany); border-radius: 6px;
+  background: var(--szin-felulet); cursor: pointer;
+}
+.bv-tetel input::after {
+  content: ""; width: 6px; height: 11px; margin-top: -2px;
+  border: solid var(--szin-kiemelo-szoveg); border-width: 0 2px 2px 0;
+  transform: rotate(45deg) scale(0); transition: transform 160ms ease-out;
+}
+.bv-tetel input:checked { background: var(--szin-kiemelo); border-color: var(--szin-kiemelo); }
+.bv-tetel input:checked::after { transform: rotate(45deg) scale(1); }
+.bv-tetel input:checked + .bv-tetel__szoveg { text-decoration: line-through; opacity: .5; }
+.bv-tetel__szoveg::first-letter { text-transform: uppercase; }
+.bv-tetel__honnan { display: block; font-size: .78rem; color: var(--szin-halvany); }
+.bv-tetel__torol { margin-top: .5rem; width: 32px; height: 32px; border: 0; border-radius: 50%; background: var(--szin-felulet-2); cursor: pointer; }
+.bv-sajat { margin-top: 1.25rem; }
+.bv-sajat label { display: block; font-size: .85rem; color: var(--szin-halvany); margin-bottom: .35rem; }
+.bv-sajat__sor { display: flex; gap: .5rem; }
+.bv-sajat input {
+  flex: 1; min-width: 0; min-height: 42px; padding: .5rem .8rem;
+  border: 1px solid var(--szin-keret); border-radius: var(--kerekites-kicsi);
+  background: var(--szin-hatter); color: var(--szin-szoveg); font: inherit;
+}
+.bv-sajat input:focus-visible { outline: 3px solid var(--szin-kiemelo); outline-offset: 1px; }
+
 /* "Ugyanebből a konyhából" */
 .tovabbi { padding-block: 3rem 4rem; border-top: 1px solid var(--szin-keret); }
 
@@ -1465,6 +1526,8 @@ main:focus { outline: none; }
   .tapertek { grid-template-columns: 1fr 1fr; align-items: center; column-gap: 3.5rem; padding: 2rem 2.25rem; }
   .tapertek__fej { grid-column: 1 / -1; }
 
+  .bv { grid-template-columns: minmax(320px, 420px) 1fr; gap: 2rem; }
+  .bv__receptek { position: sticky; top: calc(var(--fejlec-magassag) + 1.5rem); }
   .recept-torzs { grid-template-columns: minmax(300px, 380px) 1fr; gap: 3rem; align-items: start; }
   .recept-torzs .panel--hozzavalok { position: sticky; top: calc(var(--fejlec-magassag) + 1.5rem); }
   .panel { padding: 2rem; }
@@ -1494,6 +1557,7 @@ main:focus { outline: none; }
   }
   body { font-size: 11pt; background: #fff; color: #000; }
   .fejlec, .lablec, .ugras, .recept-gombok, .fozes, .adagolo, .tovabbi, .sziv,
+  .bv__receptek, .bv-sajat, .bv-gombok, .oldal-bevasarlas .lapfej__leiras, .bv-tetel__torol,
   .recept-fej .kep, .morzsa, .kapcsolo, .panel__megjegyzes, .nincs-nyomtatas { display: none !important; }
   .kontener { max-width: none; padding: 0; }
   .recept-fej, .recept-fej__racs { display: block; padding: 0 0 1rem; }
@@ -1502,7 +1566,7 @@ main:focus { outline: none; }
   .tapertek { display: block; }
   .kcal-kor { -webkit-print-color-adjust: exact; print-color-adjust: exact; width: 96px; height: 96px; }
   .makro__savh, .makro__sav { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-  .recept-torzs { display: block; padding: 0; }
+  .recept-torzs, .bv { display: block; padding: 0; }
   .lepes { break-inside: avoid; }
   .hozzavalo input { border-color: #000; }
   a { color: #000; text-decoration: none; }

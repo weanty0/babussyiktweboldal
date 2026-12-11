@@ -173,6 +173,9 @@
     '<button type="button" class="gomb gomb--masod gomb--kedvenc" data-kedvenc="' + I.esc(r.id) + '" aria-pressed="' + I.kedvenc(r.id) + '">' +
       I.IKON.sziv + '<span class="kedvenc-felirat"></span></button>' +
     '<button type="button" class="gomb gomb--masod" id="nyomtatas">' + I.IKON.nyomtato + "Nyomtatás</button>" +
+    '<a class="gomb gomb--masod" id="bevasarlo-link" href="bevasarlolista.html?hozzaad=' + encodeURIComponent(r.id + "." + r.adag) + '">' +
+      '<svg class="ikon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.5L21 8H6"/><circle cx="10" cy="20" r="1.3"/><circle cx="17" cy="20" r="1.3"/></svg>' +
+      "Bevásárlólistára</a>" +
     (I.FozesMod ? '<button type="button" class="gomb gomb--fo" id="fozes-indit">' +
       '<svg class="ikon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11h16v2a7 7 0 0 1-7 7h-2a7 7 0 0 1-7-7v-2ZM2 11h2M20 11h2M9 7c0-1.5 1-1.5 1-3M14 7c0-1.5 1-1.5 1-3"/></svg>' +
       "Főzés mód</button>" : "");
@@ -229,6 +232,7 @@
     });
     adagSzam.textContent = adagSzoveg(adag).replace(/ \(.*\)$/, "");
     adagKiiras.textContent = adagSzoveg(adag);
+    document.getElementById("bevasarlo-link").setAttribute("href", "bevasarlolista.html?hozzaad=" + encodeURIComponent(r.id + "." + adag));
     minusz.disabled = adag <= 1;
     plusz.disabled = adag >= MAX;
     tapertekFrissit();
