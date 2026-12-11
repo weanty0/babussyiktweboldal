@@ -1239,6 +1239,100 @@ main:focus { outline: none; }
 .tovabbi__cim { font-size: 1.5rem; margin-bottom: 1.25rem; }
 [hidden] { display: none !important; }
 
+/* ---------- Főzés mód (teljes képernyős lépésnézet) ---------- */
+.fozes-nyitva, .fozes-nyitva body { overflow: hidden; }
+.fozes {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: grid;
+  grid-template-rows: auto auto auto 1fr auto;
+  background: var(--szin-hatter);
+  color: var(--szin-szoveg);
+  animation: lenyilik 200ms ease-out;
+}
+.fozes__fej {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .75rem;
+  padding: .9rem 1.25rem;
+  border-bottom: 1px solid var(--szin-keret);
+}
+.fozes__recept { display: block; font-family: var(--betu-cim); font-size: 1.25rem; font-weight: 600; }
+.fozes__hol { display: block; font-size: .85rem; color: var(--szin-halvany); }
+.fozes__gombok { display: flex; gap: .5rem; }
+.fozes__bill { font-size: .7rem; padding: .05rem .35rem; border: 1px solid var(--szin-keret); border-radius: 4px; color: var(--szin-halvany); }
+.fozes__sav { height: 4px; background: var(--szin-felulet-2); }
+.fozes__sav-belso { height: 100%; width: 0; background: var(--szin-kiemelo); transition: width 300ms ease; }
+.fozes__idozitok { display: flex; flex-wrap: wrap; gap: .5rem; padding: .6rem 1.25rem 0; }
+.fozes__idozitok:empty { padding: 0; }
+.idozito {
+  display: inline-flex; align-items: center; gap: .6rem;
+  padding: .35rem .45rem .35rem .9rem;
+  border-radius: 999px;
+  background: var(--szin-felulet);
+  border: 1px solid var(--szin-keret);
+  font-size: .88rem;
+}
+.idozito__nev { color: var(--szin-halvany); }
+.idozito__ido { font-weight: 700; font-variant-numeric: tabular-nums; font-size: 1.05rem; }
+.idozito__gomb {
+  display: grid; place-items: center;
+  width: 34px; height: 34px;
+  border: 0; border-radius: 50%;
+  background: var(--szin-felulet-2);
+  cursor: pointer; font-size: .8rem;
+}
+.idozito--kesz { background: var(--szin-kiemelo); border-color: var(--szin-kiemelo); color: var(--szin-kiemelo-szoveg); animation: pulzal 900ms ease-in-out infinite; }
+.idozito--kesz .idozito__nev { color: inherit; }
+.fozes__torzs {
+  display: flex; flex-direction: column; justify-content: center;
+  width: 100%; max-width: 900px; margin: 0 auto;
+  padding: 1.5rem 1.25rem;
+  overflow-y: auto;
+}
+.fozes__torzs.valt { animation: beuszik 350ms cubic-bezier(.2, .7, .2, 1); }
+.fozes__szam {
+  margin: 0 0 .75rem;
+  font-size: .85rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase;
+  color: var(--szin-kiemelo);
+}
+.fozes__szoveg {
+  margin: 0;
+  font-size: clamp(1.45rem, 4.2vw, 2.4rem);
+  line-height: 1.4;
+  font-weight: 500;
+}
+.fozes__inditok { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: 1.75rem; }
+.fozes__hozzavalok {
+  position: absolute;
+  top: 0; right: 0; bottom: 0;
+  width: min(380px, 92vw);
+  padding: 1.25rem 1.25rem 6rem;
+  overflow-y: auto;
+  background: var(--szin-felulet);
+  border-left: 1px solid var(--szin-keret);
+  box-shadow: var(--arnyek-nagy);
+  z-index: 2;
+}
+.fozes__hv-fej { display: flex; align-items: center; justify-content: space-between; gap: .5rem; }
+.fozes__hv-fej .fozes__alcim { margin: 0; }
+.fozes__alcim { font-size: 1.3rem; }
+.fozes__alcim small { font-family: var(--betu-szoveg); font-size: .8rem; color: var(--szin-halvany); font-weight: 500; }
+.fozes__hv-lista { list-style: none; margin: 0; padding: 0; }
+.fozes__hv-lista li { padding: .5rem 0; border-bottom: 1px solid var(--szin-keret); }
+.fozes__hv-lista li.kesz { text-decoration: line-through; opacity: .55; }
+.fozes__hv-lista .fozes__hv-csoport { border: 0; padding-top: 1rem; font-size: .75rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--szin-kiemelo); }
+.fozes__lab {
+  display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+  padding: .9rem 1.25rem calc(.9rem + env(safe-area-inset-bottom));
+  border-top: 1px solid var(--szin-keret);
+}
+.fozes__nav { min-width: 130px; min-height: 52px; font-size: 1rem; }
+.fozes__tipp { margin: 0; font-size: .78rem; color: var(--szin-halvany); text-align: center; flex: 1; }
+@media (max-width: 599px) {
+  .fozes__tipp { display: none; }
+  .fozes__nav { flex: 1; min-width: 0; }
+}
+
 /* "Ugyanebből a konyhából" */
 .tovabbi { padding-block: 3rem 4rem; border-top: 1px solid var(--szin-keret); }
 
@@ -1399,7 +1493,7 @@ main:focus { outline: none; }
     --arnyek-nagy: none;
   }
   body { font-size: 11pt; background: #fff; color: #000; }
-  .fejlec, .lablec, .ugras, .recept-gombok, .adagolo, .tovabbi, .sziv,
+  .fejlec, .lablec, .ugras, .recept-gombok, .fozes, .adagolo, .tovabbi, .sziv,
   .recept-fej .kep, .morzsa, .kapcsolo, .panel__megjegyzes, .nincs-nyomtatas { display: none !important; }
   .kontener { max-width: none; padding: 0; }
   .recept-fej, .recept-fej__racs { display: block; padding: 0 0 1rem; }

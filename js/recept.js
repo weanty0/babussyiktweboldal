@@ -172,7 +172,10 @@
   gombHely.innerHTML =
     '<button type="button" class="gomb gomb--masod gomb--kedvenc" data-kedvenc="' + I.esc(r.id) + '" aria-pressed="' + I.kedvenc(r.id) + '">' +
       I.IKON.sziv + '<span class="kedvenc-felirat"></span></button>' +
-    '<button type="button" class="gomb gomb--masod" id="nyomtatas">' + I.IKON.nyomtato + "Nyomtatás</button>";
+    '<button type="button" class="gomb gomb--masod" id="nyomtatas">' + I.IKON.nyomtato + "Nyomtatás</button>" +
+    (I.FozesMod ? '<button type="button" class="gomb gomb--fo" id="fozes-indit">' +
+      '<svg class="ikon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11h16v2a7 7 0 0 1-7 7h-2a7 7 0 0 1-7-7v-2ZM2 11h2M20 11h2M9 7c0-1.5 1-1.5 1-3M14 7c0-1.5 1-1.5 1-3"/></svg>' +
+      "Főzés mód</button>" : "");
   var kedvencGomb = gombHely.querySelector("[data-kedvenc]");
   function kedvencFelirat() {
     var be = I.kedvenc(r.id);
@@ -182,6 +185,7 @@
   kedvencFelirat();
   document.addEventListener("kedvencek-valtozott", kedvencFelirat);
   document.getElementById("nyomtatas").addEventListener("click", function () { window.print(); });
+  if (I.FozesMod) document.getElementById("fozes-indit").addEventListener("click", function () { I.FozesMod.indit(r); });
 
   // --- Adagszám-váltó: a mennyiségeket és a teljes recept tápértékét számolja át ---
   var adag = r.adag;
