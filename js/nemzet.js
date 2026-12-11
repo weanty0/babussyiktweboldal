@@ -45,14 +45,15 @@
         I.esc(e.nev) + '<span class="szuro__szam">' + db + "</span></button>";
     }).join("") +
     "</div>" +
-    '<p class="sr-only" aria-live="polite" id="szuro-allapot"></p>';
+    '<div id="nemzet-szuro">' + I.Szuro.panelHTML() + "</div>" +
+    '<p class="talalat-info" aria-live="polite" id="szuro-allapot"></p>';
 
   // --- Receptek egy rácsban, étkezések sorrendjében ---
   // (Étkezésenként egy recept van, ezért egy közös rács szebb, mint négy félig üres sor.)
   html += '<div class="racs racs--4" id="nemzet-receptek">' +
     receptek.map(function (r) { return I.kartyaHTML(r, { nemzetNelkul: true }); }).join("") +
     "</div>" +
-    '<div class="ures" id="nincs-talalat" hidden><h3>Ehhez az étkezéshez még nincs recept</h3></div>';
+    '<div class="ures" id="nincs-talalat" hidden><h3>Nincs a feltételeknek megfelelő recept</h3><p>Válassz másik étkezést, vagy lazíts a szűrőkön.</p></div>';
   html += "</section>";
 
   // --- Többi konyha ---
@@ -64,24 +65,28 @@
 
   hely.innerHTML = html;
 
-  // --- Szűrés működése ---
+  // --- Szűrés működése: étkezés gombok + szűrőpanel együtt ---
   var gombok = hely.querySelectorAll(".szuro");
-  var kartyak = hely.querySelectorAll("#nemzet-receptek .kartya");
+  var racs = document.getElementById("nemzet-receptek");
   var nincs = document.getElementById("nincs-talalat");
   var allapot = document.getElementById("szuro-allapot");
+  var etkezes = "mind";
+  var panel = I.Szuro.bekot(document.querySelector("#nemzet-szuro .szuropanel"), rajzol);
 
-  function szur(melyik) {
-    gombok.forEach(function (g) { g.setAttribute("aria-pressed", String(g.getAttribute("data-szuro") === melyik)); });
-    var lathato = 0;
-    kartyak.forEach(function (k) {
-      var mutat = melyik === "mind" || k.getAttribute("data-etkezes") === melyik;
-      k.hidden = !mutat;
-      if (mutat) lathato++;
-    });
-    nincs.hidden = lathato > 0;
-    allapot.textContent = lathato + " recept látható";
+  function rajzol() {
+    var f = panel.allapot();
+    if (etkezes !== "mind") f.etkezes = etkezes;
+    var lista = I.Szuro.alkalmaz(receptek, f);
+    racs.innerHTML = lista.map(function (r) { return I.kartyaHTML(r, { nemzetNelkul: true }); }).join("");
+    nincs.hidden = lista.length > 0;
+    allapot.textContent = lista.length + " / " + receptek.length + " recept látható";
   }
   gombok.forEach(function (g) {
-    g.addEventListener("click", function () { szur(g.getAttribute("data-szuro")); });
+    g.addEventListener("click", function () {
+      etkezes = g.getAttribute("data-szuro");
+      gombok.forEach(function (x) { x.setAttribute("aria-pressed", String(x === g)); });
+      rajzol();
+    });
   });
+  rajzol();
 })();

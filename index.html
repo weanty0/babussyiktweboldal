@@ -75,12 +75,23 @@
       </div>
     </section>
 
+    <section class="szakasz szakasz--ajanlo" id="ajanlo" aria-labelledby="ajanlo-cim">
+      <div class="kontener">
+        <div class="szakasz__fej">
+          <span class="felcim">Mai ajánlat</span>
+          <h2 id="ajanlo-cim">A nap receptjei</h2>
+          <p>Minden nap három másik ételt ajánlunk a gyűjteményből.</p>
+        </div>
+        <div class="racs" id="ajanlo-racs"></div>
+      </div>
+    </section>
+
     <section class="szakasz szakasz--kereses" id="kereses" aria-labelledby="kereses-cim">
       <div class="kontener">
         <div class="szakasz__fej">
           <span class="felcim">Keresés</span>
           <h2 id="kereses-cim">Mit főznél ma?</h2>
-          <p>Keress ételnévre, hozzávalóra, konyhára vagy étkezésre, például: csirke, rizs, olasz, desszert.</p>
+          <p>Keress ételnévre, hozzávalóra, konyhára vagy étkezésre (pl. csirke, rizs, olasz), és szűkítsd étrend, allergének, kalória, fehérje vagy idő szerint.</p>
         </div>
         <form class="kereso" role="search" id="kereso-urlap">
           <label class="sr-only" for="kereso-mezo">Keresés a receptek között</label>
@@ -94,19 +105,9 @@
           <button type="button" class="szuro" data-javaslat="csokoládé">csokoládé</button>
           <button type="button" class="szuro" data-javaslat="desszert">desszert</button>
         </div>
+        <div id="kereso-szuro"></div>
         <p class="talalat-info" id="talalat-info" aria-live="polite"></p>
         <div class="racs racs--4" id="talalatok"></div>
-      </div>
-    </section>
-
-    <section class="szakasz szakasz--ajanlo" id="ajanlo" aria-labelledby="ajanlo-cim">
-      <div class="kontener">
-        <div class="szakasz__fej">
-          <span class="felcim">Mai ajánlat</span>
-          <h2 id="ajanlo-cim">A nap receptjei</h2>
-          <p>Minden nap három másik ételt ajánlunk a gyűjteményből.</p>
-        </div>
-        <div class="racs" id="ajanlo-racs"></div>
       </div>
     </section>
   </main>
@@ -142,6 +143,7 @@
   </footer>
   <script src="js/receptek.js" defer></script>
   <script src="js/kozos.js" defer></script>
+  <script src="js/szuro.js" defer></script>
   <script src="js/fooldal.js" defer></script>
 </body>
 </html>

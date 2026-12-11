@@ -56,23 +56,26 @@
       return { r: r, szoveg: I.normal(szoveg) };
     });
 
+    // Szűrőpanel (étrend, allergén, kalória, fehérje, idő, étkezés, konyha, rendezés)
+    var szuroHely = document.getElementById("kereso-szuro");
+    szuroHely.innerHTML = I.Szuro.panelHTML({ etkezes: true, nemzet: true });
+    var szuro = I.Szuro.bekot(szuroHely.firstChild, function () { keres(); });
+
     var keres = function () {
       var szavak = I.normal(mezo.value).trim().split(/\s+/).filter(Boolean);
-      if (!szavak.length) {
-        talalatok.innerHTML = "";
-        info.textContent = "";
-        return;
-      }
-      var lista = index.filter(function (x) {
+      var feltetel = szuro.allapot();
+      var talalt = index.filter(function (x) {
         return szavak.every(function (sz) { return x.szoveg.indexOf(sz) !== -1; });
       }).map(function (x) { return x.r; });
+      var lista = I.Szuro.alkalmaz(talalt, feltetel);
+      var szukitett = szavak.length || I.Szuro.aktivDb(feltetel);
 
       info.textContent = lista.length
-        ? lista.length + " recept felel meg a keresésnek."
+        ? (szukitett ? lista.length + " recept felel meg a feltételeknek." : "Mind a " + lista.length + " recept.")
         : "";
       talalatok.innerHTML = lista.length
         ? lista.map(function (r) { return I.kartyaHTML(r); }).join("")
-        : '<div class="ures" style="grid-column:1/-1"><h3>Nincs találat</h3><p>Próbálj egy másik szót, például egy hozzávalót vagy egy konyha nevét.</p></div>';
+        : '<div class="ures" style="grid-column:1/-1"><h3>Nincs találat</h3><p>Próbálj egy másik szót, vagy lazíts a szűrőkön.</p></div>';
     };
 
     var idozito;
@@ -92,5 +95,6 @@
         mezo.focus();
       });
     });
+    keres();
   }
 })();

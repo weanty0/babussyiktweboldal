@@ -729,6 +729,97 @@ main:focus { outline: none; }
 .kereso-javaslat { margin-bottom: 1.25rem; }
 .kereso-javaslat .szuro { min-height: 36px; padding: .35rem .9rem; font-size: .88rem; }
 .szakasz--kereses { background: var(--szin-felulet-2); }
+.gomb--kicsi { min-height: 38px; padding: .45rem 1rem; font-size: .88rem; }
+
+/* ---------- Szűrő- és rendezőpanel ---------- */
+.szuropanel {
+  margin-bottom: 1.25rem;
+  border: 1px solid var(--szin-keret);
+  border-radius: var(--kerekites);
+  background: var(--szin-felulet);
+}
+.szuropanel__fej {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .75rem;
+  min-height: 52px;
+  padding: .75rem 1.1rem;
+  cursor: pointer;
+  font-weight: 600;
+  list-style: none;
+  border-radius: var(--kerekites);
+}
+.szuropanel__fej::-webkit-details-marker { display: none; }
+.szuropanel__fej::after {
+  content: "";
+  width: 9px; height: 9px;
+  margin-left: auto;
+  border: solid currentColor;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg) translateY(-3px);
+  transition: transform var(--atmenet);
+}
+.szuropanel[open] > .szuropanel__fej::after { transform: rotate(-135deg) translateY(-3px); }
+.szuropanel__cim { display: inline-flex; align-items: center; gap: .5rem; }
+.szuropanel__torzs {
+  display: grid;
+  gap: 1.1rem;
+  padding: .25rem 1.1rem 1.2rem;
+  border-top: 1px solid var(--szin-keret);
+  padding-top: 1rem;
+}
+.szurocsoport { margin: 0; padding: 0; border: 0; min-width: 0; }
+.szurocsoport legend, .valaszto label {
+  display: block;
+  margin-bottom: .45rem;
+  padding: 0;
+  font-size: .75rem;
+  font-weight: 600;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--szin-halvany);
+}
+.szurocsoport__megj { margin: .4rem 0 0; font-size: .8rem; color: var(--szin-halvany); }
+.pipak { display: flex; flex-wrap: wrap; gap: .4rem; }
+/* Pipálható "pirula": a valódi checkbox láthatatlan, de fókuszálható és képernyőolvasóval elérhető */
+.pipa { position: relative; cursor: pointer; }
+.pipa input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.pipa span {
+  display: inline-flex;
+  align-items: center;
+  gap: .35rem;
+  min-height: 36px;
+  padding: .35rem .85rem;
+  border: 1px solid var(--szin-keret);
+  border-radius: 999px;
+  background: var(--szin-hatter);
+  font-size: .88rem;
+  transition: background-color var(--atmenet), border-color var(--atmenet), color var(--atmenet);
+}
+.pipa:hover span { border-color: var(--szin-kiemelo); }
+.pipa input:checked + span { background: var(--szin-szoveg); border-color: var(--szin-szoveg); color: var(--szin-hatter); }
+.pipa input:checked + span::before { content: "✓"; font-weight: 700; }
+.pipa input:focus-visible + span { outline: 3px solid var(--szin-kiemelo); outline-offset: 2px; }
+.valasztok { display: grid; grid-template-columns: 1fr 1fr; gap: .9rem; }
+.valaszto { min-width: 0; }
+.valaszto select {
+  width: 100%;
+  min-height: 44px;
+  padding: .5rem 2rem .5rem .8rem;
+  border: 1px solid var(--szin-keret);
+  border-radius: var(--kerekites-kicsi);
+  background: var(--szin-hatter) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23888' stroke-width='1.6'/%3E%3C/svg%3E") no-repeat right .8rem center / 12px;
+  color: var(--szin-szoveg);
+  font: inherit;
+  font-size: .92rem;
+  appearance: none;
+  -webkit-appearance: none;
+  cursor: pointer;
+}
+.valaszto select:focus-visible { outline: 3px solid var(--szin-kiemelo); outline-offset: 1px; }
+.szuropanel [data-torol] { justify-self: start; }
+
 .talalat-info { color: var(--szin-halvany); font-size: .92rem; margin-bottom: 1.25rem; min-height: 1.5em; }
 
 .ures {
@@ -1276,6 +1367,7 @@ main:focus { outline: none; }
 
   .etrend-blokk { padding: 2rem 2.25rem; }
   .etrend-blokk__racs { grid-template-columns: 1fr 1fr; gap: 3.5rem; }
+  .valasztok { grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); }
   .tapertek { grid-template-columns: 1fr 1fr; align-items: center; column-gap: 3.5rem; padding: 2rem 2.25rem; }
   .tapertek__fej { grid-column: 1 / -1; }
 
