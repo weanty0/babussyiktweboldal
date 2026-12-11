@@ -153,6 +153,21 @@ var Izatlasz = (function () {
     info: '<svg class="ikon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>'
   };
 
+  // --- Étrendi címkék és allergének ---
+  function etrendNev(id) {
+    for (var i = 0; i < ETREND_CIMKEK.length; i++) if (ETREND_CIMKEK[i].id === id) return ETREND_CIMKEK[i].nev;
+    return id;
+  }
+  // A kártyán: vegán receptnél a "vegetáriánus" felesleges, mert benne van
+  function etrendCimkekHTML(r, osztaly) {
+    var lista = r.etrend.filter(function (c) { return !(c === "vegetarianus" && r.etrend.indexOf("vegan") !== -1); });
+    if (!lista.length) return "";
+    return '<ul class="etrend-cimkek' + (osztaly ? " " + osztaly : "") + '" aria-label="Étrend">' +
+      lista.map(function (c) { return '<li class="etrend-cimke etrend-cimke--' + c + '">' + esc(etrendNev(c)) + "</li>"; }).join("") +
+      "</ul>";
+  }
+  function nagyKezdo(s) { return s.charAt(0).toUpperCase() + s.slice(1); }
+
   // --- Receptkártya ---
   // A szív gomb csak akkor kerül rá, ha a kedvencek funkció be van töltve.
   function kartyaHTML(r, o) {
@@ -166,6 +181,7 @@ var Izatlasz = (function () {
       '<div class="kartya__torzs">' +
         '<span class="kartya__felcim">' + esc(felcim) + "</span>" +
         '<h3 class="kartya__cim"><a href="recept.html?id=' + encodeURIComponent(r.id) + '">' + esc(r.nev) + "</a></h3>" +
+        etrendCimkekHTML(r) +
         '<p class="kartya__leiras">' + esc(r.leiras) + "</p>" +
         '<div class="kartya__meta">' +
           '<span class="cimke" title="Teljes idő: ' + esc(idoSzoveg(osszIdo(r))) + '">' + IKON.ora + esc(idoRovid(osszIdo(r))) + "</span>" +
@@ -315,6 +331,9 @@ var Izatlasz = (function () {
     receptKepHTML: receptKepHTML,
     nemzetKepHTML: nemzetKepHTML,
     kartyaHTML: kartyaHTML,
+    etrendNev: etrendNev,
+    etrendCimkekHTML: etrendCimkekHTML,
+    nagyKezdo: nagyKezdo,
     kedvencek: kedvencek,
     kedvenc: kedvenc,
     kedvencValt: kedvencValt,

@@ -72,6 +72,13 @@
   --szin-szenhidrat: #d3a03c;
   --szin-zsir: #6f8f5e;
 
+  /* Étrend- és allergénjelzések (szöveg és háttér, 4.5:1 fölötti kontraszttal) */
+  --szin-etrend-szoveg: #3f5f30;
+  --szin-etrend-hatter: #e6efdf;
+  --szin-mentes-szoveg: #7a5310;
+  --szin-allergen-szoveg: #8a2c14;
+  --szin-allergen-hatter: #fbe4da;
+
   --betu-cim: "Playfair Display", Georgia, "Times New Roman", serif;
   --betu-szoveg: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
 
@@ -100,6 +107,12 @@
   --szin-feherje: #e58b5f;
   --szin-szenhidrat: #e2b85a;
   --szin-zsir: #93b382;
+
+  --szin-etrend-szoveg: #b5d6a3;
+  --szin-etrend-hatter: #24301e;
+  --szin-mentes-szoveg: #ecc478;
+  --szin-allergen-szoveg: #f6b49a;
+  --szin-allergen-hatter: #3d2218;
 
   --arnyek: 0 1px 2px rgba(0, 0, 0, .3), 0 4px 16px rgba(0, 0, 0, .25);
   --arnyek-nagy: 0 2px 4px rgba(0, 0, 0, .3), 0 16px 40px rgba(0, 0, 0, .45);
@@ -924,6 +937,65 @@ main:focus { outline: none; }
 .makro--zsir { --makro-szin: var(--szin-zsir); }
 .makro--rost { --makro-szin: var(--szin-halvany); }
 
+/* Étrendi címkék (kártyán és a recept fejében) */
+.etrend-cimkek { display: flex; flex-wrap: wrap; gap: .3rem; margin: 0 0 .7rem; padding: 0; list-style: none; }
+.etrend-cimke {
+  padding: .12rem .5rem;
+  border-radius: 999px;
+  border: 1px solid var(--szin-zsir);
+  color: var(--szin-etrend-szoveg);
+  font-size: .72rem;
+  font-weight: 600;
+  letter-spacing: .02em;
+}
+.etrend-cimke--glutenmentes, .etrend-cimke--tejmentes { border-color: var(--szin-szenhidrat); color: var(--szin-mentes-szoveg); }
+.etrend-cimkek--nagy { margin: -.5rem 0 1.25rem; }
+.etrend-cimkek--nagy .etrend-cimke { font-size: .8rem; padding: .2rem .7rem; }
+
+/* Étrend és allergén blokk a receptoldalon */
+.etrend-blokk {
+  margin-bottom: 3rem;
+  padding: 1.25rem;
+  border-radius: var(--kerekites);
+  border: 1px solid var(--szin-keret);
+  background: var(--szin-felulet);
+}
+.etrend-blokk h2 { font-size: 1.45rem; margin-bottom: 1rem; }
+.etrend-blokk__racs { display: grid; gap: 1.25rem; }
+.etrend-blokk__alcim {
+  font-family: var(--betu-szoveg);
+  font-size: .78rem;
+  font-weight: 600;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--szin-halvany);
+  margin-bottom: .6rem;
+}
+.etrend-lista, .allergenek { display: flex; flex-wrap: wrap; gap: .4rem; margin: 0; padding: 0; list-style: none; }
+.etrend-sor {
+  display: inline-flex; align-items: center; gap: .35rem;
+  padding: .3rem .75rem;
+  border-radius: 999px;
+  background: var(--szin-felulet-2);
+  color: var(--szin-halvany);
+  font-size: .88rem;
+}
+.etrend-sor--igen { background: var(--szin-etrend-hatter); color: var(--szin-etrend-szoveg); font-weight: 600; }
+.etrend-sor__jel { font-weight: 700; }
+.allergen {
+  padding: .3rem .75rem;
+  border-radius: 999px;
+  background: var(--szin-allergen-hatter);
+  color: var(--szin-allergen-szoveg);
+  font-size: .88rem;
+  font-weight: 600;
+}
+.allergen--nincs { background: var(--szin-etrend-hatter); color: var(--szin-etrend-szoveg); }
+.allergenek__lehet { margin: .7rem 0 0; font-size: .9rem; }
+.etrend-blokk__megj { display: flex; gap: .5rem; margin: 1.1rem 0 0; font-size: .92rem; }
+.etrend-blokk__megj .ikon { margin-top: .2rem; color: var(--szin-kiemelo); }
+.etrend-blokk__figy { margin: .8rem 0 0; font-size: .8rem; color: var(--szin-halvany); }
+
 /* Hozzávalók és lépések */
 .recept-torzs {
   display: grid;
@@ -1154,7 +1226,7 @@ main:focus { outline: none; }
   .nemzet-kartya__retes { padding: 1.25rem 1.35rem; }
   .nemzet-kartya__nev { font-size: 1.6rem; }
   .nemzet-kartya__zaszlo { font-size: .7rem; }
-  .panel, .tapertek { padding: 1.5rem; }
+  .panel, .tapertek, .etrend-blokk { padding: 1.5rem; }
   .lepes { grid-template-columns: 2.75rem 1fr; gap: 1rem; }
   .lepes::before { width: 2.75rem; height: 2.75rem; }
   .lablec__racs { grid-template-columns: 1fr 1fr; }
@@ -1202,6 +1274,8 @@ main:focus { outline: none; }
   .recept-fej { padding-block: 3rem; }
   .recept-fej__racs { grid-template-columns: 1.1fr 1fr; gap: 3.5rem; }
 
+  .etrend-blokk { padding: 2rem 2.25rem; }
+  .etrend-blokk__racs { grid-template-columns: 1fr 1fr; gap: 3.5rem; }
   .tapertek { grid-template-columns: 1fr 1fr; align-items: center; column-gap: 3.5rem; padding: 2rem 2.25rem; }
   .tapertek__fej { grid-column: 1 / -1; }
 

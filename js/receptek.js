@@ -35,6 +35,18 @@ var ETKEZESEK = [
   {"id": "desszert", "nev": "Desszert"}
 ];
 
+// Étrendi címkék (a recept "etrend" mezője ezek azonosítóit sorolja fel)
+var ETREND_CIMKEK = [
+  {"id": "vegetarianus", "nev": "Vegetáriánus", "rovid": "Vegetáriánus", "leiras": "Nem tartalmaz húst és halat (tojást, tejterméket igen)."},
+  {"id": "vegan", "nev": "Vegán", "rovid": "Vegán", "leiras": "Semmilyen állati eredetű összetevőt nem tartalmaz."},
+  {"id": "glutenmentes", "nev": "Gluténmentes", "rovid": "Gluténmentes", "leiras": "Egyik hozzávalója sem tartalmaz glutént."},
+  {"id": "tejmentes", "nev": "Tejmentes", "rovid": "Tejmentes", "leiras": "Nem tartalmaz tejet és tejterméket (vajat, ghít sem)."}
+];
+
+// Allergének (a 14 uniós kötelező allergén közül a receptekben előfordulók és a földimogyoró)
+// allergenek = biztosan tartalmazza, allergenekLehet = késztermék miatt tartalmazhatja
+var ALLERGENEK = ["glutén", "tojás", "tej", "diófélék", "földimogyoró", "hal", "szója", "zeller", "szezám", "szulfitok"];
+
 var NEMZETEK = [
   {
     "id": "magyar",
@@ -152,6 +164,10 @@ var RECEPTEK = [
       "Takard le, és legalább 30 percre tedd hűtőbe, hogy az ízek összeérjenek.",
       "Kend vastagon a friss kenyérre, szórd meg egy csipet pirospaprikával, és tálald zöldpaprikával, retekkel."
     ],
+    "etrend": ["vegetarianus"],
+    "allergenek": ["glutén", "tej"],
+    "allergenekLehet": [],
+    "etrendMegjegyzes": null,
     "tipp": "Hagyományosan juhtúróval is készül: ha kapsz, a túró felét cseréld juhtúróra, sokkal karakteresebb lesz.",
     "kepAlt": "Pirospaprikás körözött vastagon kenyérre kenve, mellette zöldpaprika és retek"
   },
@@ -197,6 +213,10 @@ var RECEPTEK = [
       "Közben a tojásból, a lisztből és a sóból gyúrj kemény tésztát, vékonyra nyújtsd, és ujjaiddal csipkedd apró darabokra.",
       "Szórd a csipetkét a levesbe, főzd még 3–4 percig, amíg feljön a tetejére. Kóstold meg, és forrón tálald."
     ],
+    "etrend": ["tejmentes"],
+    "allergenek": ["glutén", "tojás", "zeller"],
+    "allergenekLehet": [],
+    "etrendMegjegyzes": null,
     "tipp": "Egy erős zöldpaprikát vagy egy kanál erős paprikakrémet tálaláskor mindenki ízlése szerint tehet a tányérjába.",
     "kepAlt": "Gőzölgő gulyásleves mélytányérban, marhahússal, burgonyával és csipetkével"
   },
@@ -238,6 +258,10 @@ var RECEPTEK = [
       "A tejfölt keverd simára a liszttel és pár kanál forró szafttal, majd öntsd a csirkéhez.",
       "Keverd át, és forrald össze 2–3 percig, amíg a szaft kissé besűrűsödik. Tálald a nokedlivel."
     ],
+    "etrend": [],
+    "allergenek": ["glutén", "tojás", "tej"],
+    "allergenekLehet": [],
+    "etrendMegjegyzes": null,
     "tipp": "A paprika könnyen megég és megkeseredik, ezért mindig a tűzről levéve keverd a zsírba.",
     "kepAlt": "Csirkepaprikás tejfölös szafttal, mellette sárga nokedli tányéron"
   },
@@ -275,6 +299,10 @@ var RECEPTEK = [
       "Süsd 1 percig, amíg a széle aranybarna, majd fordítsd meg, és a másik oldalát 30 másodpercig süsd.",
       "A kész palacsintákat kend meg lekvárral, tekerd fel, és porcukorral meghintve tálald."
     ],
+    "etrend": ["vegetarianus"],
+    "allergenek": ["glutén", "tojás", "tej"],
+    "allergenekLehet": [],
+    "etrendMegjegyzes": null,
     "tipp": "Ha a tészta túl sűrű, és nem terül el magától, adj hozzá még egy kevés szódavizet.",
     "kepAlt": "Feltekert palacsinták baracklekvárral töltve, porcukorral meghintve"
   },
@@ -308,6 +336,10 @@ var RECEPTEK = [
       "Tedd a serpenyőt a sütőbe 8–10 percre, amíg a teteje is megszilárdul és enyhén aranyszínű.",
       "Hagyd 2 percig pihenni, csúsztasd tányérra, és cikkekre vágva tálald."
     ],
+    "etrend": ["vegetarianus", "glutenmentes"],
+    "allergenek": ["tojás", "tej"],
+    "allergenekLehet": [],
+    "etrendMegjegyzes": "A parmezán hagyományosan állati oltóval készül: szigorúan vegetáriánus étrendhez válassz növényi oltós kemény sajtot.",
     "tipp": "Ha nincs sütőbe tehető serpenyőd, a frittatát egy tányér segítségével fordítsd meg, és a másik oldalát is süsd 3 percig.",
     "kepAlt": "Aranybarna cukkinis frittata serpenyőben, egy cikk kivágva"
   },
@@ -341,6 +373,10 @@ var RECEPTEK = [
       "Öntsd rá a tojásos keveréket és 3–4 evőkanál főzővizet, és gyorsan forgasd össze. A szósz a tészta hőjétől sűrűsödik be.",
       "Ha túl sűrű, lazíts rajta még kevés főzővízzel. Azonnal tálald a maradék pecorinóval és borssal."
     ],
+    "etrend": [],
+    "allergenek": ["glutén", "tojás", "tej"],
+    "allergenekLehet": [],
+    "etrendMegjegyzes": null,
     "tipp": "A serpenyő ne legyen a tűzön, amikor a tojás belekerül, különben rántotta lesz a szószból.",
     "kepAlt": "Krémes carbonara spagetti ropogós guanciale-csíkokkal és reszelt pecorinóval"
   },
@@ -380,6 +416,10 @@ var RECEPTEK = [
       "Vedd le a tűzről, keverd bele erőteljesen a hideg vajat és a parmezánt, fedd le, és pihentesd 2 percig.",
       "Petrezselyemmel megszórva, azonnal tálald. A rizottó legyen hullámzó, folyós állagú."
     ],
+    "etrend": ["vegetarianus"],
+    "allergenek": ["tej", "szulfitok"],
+    "allergenekLehet": ["glutén", "zeller"],
+    "etrendMegjegyzes": "Kész alaplé vagy leveskocka glutént és zellert tartalmazhat. Házi vagy gluténmentes alaplével gluténmentes. A parmezán állati oltós: szigorú vegetáriánusok növényi oltós sajtot használjanak.",
     "tipp": "Az alaplé mindig forró legyen: a hideg lé megállítja a főzést, és a rizottó ragacsos lesz.",
     "kepAlt": "Krémes gombás rizottó mélytányérban, petrezselyemmel és parmezánnal"
   },
@@ -414,6 +454,10 @@ var RECEPTEK = [
       "Takard le, és tedd legalább 6 órára (legjobb egy éjszakára) a hűtőbe.",
       "Tálalás előtt szitáld meg bőven kakaóporral."
     ],
+    "etrend": ["vegetarianus"],
+    "allergenek": ["glutén", "tojás", "tej"],
+    "allergenekLehet": [],
+    "etrendMegjegyzes": null,
     "tipp": "A recept nyers tojást tartalmaz: használj nagyon friss vagy pasztőrözött tojást, és kisgyereknek, várandósnak ne kínáld.",
     "kepAlt": "Tiramisu szelet rétegesen, kakaóporral megszórva"
   },
@@ -446,6 +490,10 @@ var RECEPTEK = [
       "Döntsd meg a serpenyőt, és spatulával hajtsd fel az omlettet harmadolva, majd fordítsd ki a tányérra úgy, hogy a varrat alulra kerüljön.",
       "Ismételd meg a második omlettel, és azonnal tálald pirítóssal."
     ],
+    "etrend": ["vegetarianus"],
+    "allergenek": ["glutén", "tojás", "tej"],
+    "allergenekLehet": [],
+    "etrendMegjegyzes": "A glutén csak a pirítósban van: kenyér nélkül vagy gluténmentes kenyérrel gluténmentes.",
     "tipp": "A francia omlett nem pirul meg: ha barnulni kezd, túl erős a láng. A belseje maradjon krémes (baveuse).",
     "kepAlt": "Sima, halványsárga francia omlett zöld fűszernövényekkel tányéron"
   },
@@ -486,6 +534,10 @@ var RECEPTEK = [
       "Csökkentsd a hőt 180 °C-ra, és süsd 30–35 percig, amíg a töltelék megköt, de a közepe még enyhén remeg.",
       "Hagyd 10 percig hűlni, mielőtt felszeleteled. Langyosan, zöldsalátával a legjobb."
     ],
+    "etrend": [],
+    "allergenek": ["glutén", "tojás", "tej"],
+    "allergenekLehet": [],
+    "etrendMegjegyzes": null,
     "tipp": "Az elősütés (vakon sütés) miatt nem ázik el a tészta alja a krémtől.",
     "kepAlt": "Aranybarna quiche lorraine piteformában, egy szelet kivágva"
   },
@@ -528,6 +580,10 @@ var RECEPTEK = [
       "Add a gombát, a gyöngyhagymát és a maradék szalonnát a ragushoz, és fedő nélkül főzd még 20–25 percig, amíg a mártás besűrűsödik.",
       "Szedd ki a babérlevelet és a kakukkfűszálakat, szórd meg petrezselyemmel, és főtt burgonyával vagy bagettel tálald."
     ],
+    "etrend": [],
+    "allergenek": ["glutén", "tej", "szulfitok"],
+    "allergenekLehet": ["zeller"],
+    "etrendMegjegyzes": "A kész csirkealaplé zellert tartalmazhat.",
     "tipp": "A hosszú párolás alatt a bor alkoholtartalmának nagy része elpárolog, de nem teljesen.",
     "kepAlt": "Vörösboros csirke sötét mártásban gombával és gyöngyhagymával öntöttvas edényben"
   },
@@ -560,6 +616,10 @@ var RECEPTEK = [
       "Hűtsd ki, majd legalább 4 órára tedd a hűtőbe.",
       "Tálalás előtt szórj egyenletesen 1-1 teáskanál cukrot a tetejükre, és konyhai gázégővel (vagy a sütő grilljén) karamellizáld."
     ],
+    "etrend": ["vegetarianus", "glutenmentes"],
+    "allergenek": ["tojás", "tej"],
+    "allergenekLehet": [],
+    "etrendMegjegyzes": null,
     "tipp": "A karamellizálás után várj 1–2 percet, amíg a cukorréteg megkeményedik, így lesz igazán ropogós.",
     "kepAlt": "Crème brûlée kerámiatálkában, a karamellréteg kanállal feltörve"
   },
@@ -593,6 +653,10 @@ var RECEPTEK = [
       "Kis lángon, lassan kevergetve süsd 2–3 percig, amíg a tojás krémesen megköt, de még puha.",
       "Vedd le a tűzről, és szórd meg a fetával és az oregánóval. Azonnal tálald pirított kenyérrel."
     ],
+    "etrend": ["vegetarianus"],
+    "allergenek": ["glutén", "tojás", "tej"],
+    "allergenekLehet": [],
+    "etrendMegjegyzes": "A glutén csak a tálaláshoz adott kenyérben van. A feta gyakran állati oltóval készül.",
     "tipp": "A feta sós, ezért a tojást csak óvatosan sózd.",
     "kepAlt": "Paradicsomos rántotta morzsolt fetával serpenyőben, mellette pirítós"
   },
@@ -637,6 +701,10 @@ var RECEPTEK = [
       "A pitákat melegítsd meg a grillen 30 másodpercig oldalanként.",
       "Tálald a nyársakat pitával, tzatzikivel, paradicsommal és lilahagymával, egy citromkarikával."
     ],
+    "etrend": [],
+    "allergenek": ["glutén", "tej"],
+    "allergenekLehet": ["szulfitok"],
+    "etrendMegjegyzes": "A borecet szulfitot tartalmazhat; citromlével kiváltható.",
     "tipp": "A tzatziki másnapra még ízesebb, ezért nyugodtan elkészítheted előző este.",
     "kepAlt": "Grillezett sertés souvlaki nyársak pitával, tzatzikivel és paradicsommal"
   },
@@ -687,6 +755,10 @@ var RECEPTEK = [
       "Simítsd rá a besamelt, szórd meg a maradék sajttal, és 180 °C-on süsd 45 percig, amíg a teteje aranybarna.",
       "Hagyd legalább 30 percig pihenni, mielőtt felszeleteled, így szép rétegek maradnak."
     ],
+    "etrend": [],
+    "allergenek": ["glutén", "tojás", "tej", "szulfitok"],
+    "allergenekLehet": [],
+    "etrendMegjegyzes": null,
     "tipp": "A muszaka langyosan a legfinomabb, és másnap, újramelegítve is kiváló.",
     "kepAlt": "Muszaka szelet tányéron, látható padlizsán-, húsos és besamelrétegekkel"
   },
@@ -726,6 +798,10 @@ var RECEPTEK = [
       "Süsd 45–50 percig, amíg mélyen aranybarna és ropogós.",
       "A forró baklavára öntsd rá a hideg szirupot, és hagyd legalább 4 órán át (legjobb egy éjszakán át) állni, letakarás nélkül."
     ],
+    "etrend": ["vegetarianus"],
+    "allergenek": ["glutén", "tej", "diófélék"],
+    "allergenekLehet": [],
+    "etrendMegjegyzes": null,
     "tipp": "A forró tészta és a hideg szirup találkozása teszi a baklavát ropogóssá. Ha mindkettő meleg, a tészta elázik.",
     "kepAlt": "Rombusz alakú baklavaszeletek diós töltelékkel, pisztáciával megszórva"
   },
@@ -757,6 +833,10 @@ var RECEPTEK = [
       "Kanalazd rá a paradicsomot, és csorgasd meg bőven a maradék olívaolajjal.",
       "Szórj rá egy kevés pelyhes sót, terítsd rá a sonkaszeleteket, és azonnal tálald."
     ],
+    "etrend": [],
+    "allergenek": ["glutén"],
+    "allergenekLehet": [],
+    "etrendMegjegyzes": "Sonka nélkül vegetáriánus. A bolti kenyér tejet is tartalmazhat, ezért nem jelöltük tejmentesnek: ellenőrizd a csomagolást.",
     "tipp": "A titok az érett, lédús paradicsom és a jó minőségű extra szűz olívaolaj. Sonka nélkül vegetáriánus reggeli.",
     "kepAlt": "Pirított kenyérszeletek reszelt paradicsommal, olívaolajjal és serrano sonkával"
   },
@@ -796,6 +876,10 @@ var RECEPTEK = [
       "Az utolsó 1–2 percben emeld meg a lángot, amíg halk sercegést hallasz: ekkor pirul meg az alja (socarrat).",
       "Vedd le a tűzről, takard le egy tiszta konyharuhával, és pihentesd 5 percig. A serpenyőből tálald."
     ],
+    "etrend": ["glutenmentes", "tejmentes"],
+    "allergenek": [],
+    "allergenekLehet": [],
+    "etrendMegjegyzes": null,
     "tipp": "A paellát a rizs hozzáadása után tilos keverni, ettől lesz laza, és csak így alakul ki a ropogós alja.",
     "kepAlt": "Sáfránysárga valenciai paella széles serpenyőben csirkével, nyúllal és zöldbabbal"
   },
@@ -828,6 +912,10 @@ var RECEPTEK = [
       "Csúsztasd vissza a serpenyőbe, és a másik oldalát süsd még 3–4 percig. A közepe maradjon kissé krémes.",
       "Csúsztasd tányérra, pihentesd 10 percig, és cikkekre vágva tálald."
     ],
+    "etrend": ["vegetarianus", "glutenmentes", "tejmentes"],
+    "allergenek": ["tojás"],
+    "allergenekLehet": [],
+    "etrendMegjegyzes": null,
     "tipp": "A hagyma kérdése Spanyolországban örök vita: hagyma nélkül is hiteles, de vele édesebb és szaftosabb.",
     "kepAlt": "Vastag, aranybarna spanyol burgonyás tortilla, egy cikk kivágva, krémes belsővel"
   },
@@ -868,6 +956,10 @@ var RECEPTEK = [
       "A csokoládéhoz a keményítőt keverd el 1 dl hideg tejjel. A maradék tejet melegítsd fel a cukorral, olvaszd benne fel a csokoládét, majd keverd bele a keményítős tejet, és kevergetve főzd 2–3 percig, amíg besűrűsödik.",
       "Tálald a churrost azonnal, a forró csokoládéval egy csészében mártogatáshoz."
     ],
+    "etrend": ["vegetarianus"],
+    "allergenek": ["glutén", "tej"],
+    "allergenekLehet": ["diófélék", "szója"],
+    "etrendMegjegyzes": "Az étcsokoládé gyártótól függően szóját (lecitin) és nyomokban dióféléket tartalmazhat.",
     "tipp": "Forró olajjal dolgozol: tartsd távol a gyerekeket, és soha ne önts vizet az égő olajra.",
     "kepAlt": "Fahéjas cukorral szórt churros rudak csésze sűrű forró csokoládéval"
   },
@@ -909,6 +1001,10 @@ var RECEPTEK = [
       "Minden tányérra tegyél egy tortillát, kend meg babbal, tegyél rá egy tojást, és kanalazz köré bőven salsát.",
       "Szórd meg morzsolt sajttal és korianderrel, és avokádószeletekkel tálald."
     ],
+    "etrend": ["vegetarianus", "glutenmentes"],
+    "allergenek": ["tojás", "tej"],
+    "allergenekLehet": [],
+    "etrendMegjegyzes": "Gluténmentes, ha 100%-ban kukoricából készült tortillát használsz.",
     "tipp": "A jalapeño magjait és ereit kivéve a salsa enyhébb lesz.",
     "kepAlt": "Tükörtojás tortillán piros salsával, fekete babbal, avokádóval és korianderrel"
   },
@@ -949,6 +1045,10 @@ var RECEPTEK = [
       "Minden tortillát mártsd bele a meleg szószba, tölts bele csirkét, tekerd fel, és rakd tányérra (3 db/adag).",
       "Kanalazz rájuk még szószt, és tálald tejföllel, morzsolt sajttal és hagymakarikákkal."
     ],
+    "etrend": ["glutenmentes"],
+    "allergenek": ["tej"],
+    "allergenekLehet": [],
+    "etrendMegjegyzes": "Gluténmentes, ha 100%-ban kukoricából készült tortillát használsz.",
     "tipp": "Tomatillót (zöld héjas paradicsomot) konzervben ázsiai és latin-amerikai boltokban, interneten is lehet kapni.",
     "kepAlt": "Feltekert enchiladas zöld szószban tejföllel, fehér sajttal és hagymakarikákkal"
   },
@@ -992,6 +1092,10 @@ var RECEPTEK = [
       "A tortillákat száraz serpenyőben melegítsd meg oldalanként 30 másodpercig, és tartsd melegen egy konyharuhába csavarva.",
       "Minden tortillára halmozz húst, szórd meg hagymával, korianderrel és nyers ananásszal, és lime-mal tálald."
     ],
+    "etrend": ["tejmentes"],
+    "allergenek": [],
+    "allergenekLehet": ["glutén"],
+    "etrendMegjegyzes": "Egyes achiote paszták gluténtartalmú adalékot tartalmaznak. Gluténmentes pasztával (vagy pirospaprikával) és 100% kukoricatortillával gluténmentes.",
     "tipp": "Mexikóban a tortillákat gyakran duplán teszik egymásra, így nem szakad el a szaftos töltelék alatt.",
     "kepAlt": "Kis kukoricatortillák pirított sertéshússal, ananásszal, hagymával és korianderrel, lime-cikkekkel"
   },
@@ -1026,6 +1130,10 @@ var RECEPTEK = [
       "Vedd le a tűzről, szedd ki a fahéjrudat és a citromhéjat, és keverd bele a vaníliát.",
       "Szedd tálkákba, és szórd meg őrölt fahéjjal. Hűlés közben tovább sűrűsödik."
     ],
+    "etrend": ["vegetarianus", "glutenmentes"],
+    "allergenek": ["tej"],
+    "allergenekLehet": [],
+    "etrendMegjegyzes": null,
     "tipp": "Ha hidegen tálalod, keverj bele egy kevés tejet, mert a rizs hűlés közben sokat sűrűsödik.",
     "kepAlt": "Krémes tejberizs tálkában, őrölt fahéjjal és fahéjrúddal díszítve"
   },
@@ -1059,6 +1167,10 @@ var RECEPTEK = [
       "Amikor megkötött, tekerd fel a meglévő tekerccsel együtt. Ismételd, amíg elfogy a tojás.",
       "Bambusz szusitekerőben vagy alufóliában formázd téglalap alakúra, és hagyd 5 percig pihenni. Vágd 2 cm-es szeletekre."
     ],
+    "etrend": ["tejmentes"],
+    "allergenek": ["glutén", "tojás", "hal", "szója"],
+    "allergenekLehet": [],
+    "etrendMegjegyzes": "A dasi hagyományosan szárított bonitóhalból készül, ezért nem vegetáriánus. A szójaszósz búzát is tartalmaz.",
     "tipp": "Kis lángon dolgozz: a tamagoyaki ne barnuljon meg, maradjon egyenletesen sárga.",
     "kepAlt": "Szeletelt, réteges, sárga japán omlett tamagoyaki"
   },
@@ -1094,6 +1206,10 @@ var RECEPTEK = [
       "Öntsd a tojás kétharmadát körkörösen a csirkére, fedd le 1 percre, majd öntsd rá a maradékot, és főzd még 30 másodpercig. A tojás maradjon félig folyós.",
       "Szedj rizst két mély tálba, és csúsztasd rá a csirkét a tojással és a lével együtt. Újhagymával megszórva tálald."
     ],
+    "etrend": ["tejmentes"],
+    "allergenek": ["glutén", "tojás", "hal", "szója"],
+    "allergenekLehet": [],
+    "etrendMegjegyzes": "A dasi halból készül, a szójaszósz búzát tartalmaz.",
     "tipp": "Japánban a tojást szándékosan hagyják lágyra. Ha jobban szereted, főzd tovább, amíg teljesen megköt.",
     "kepAlt": "Oyakodon rizstál lágy tojással, csirkével és újhagymával"
   },
@@ -1132,6 +1248,10 @@ var RECEPTEK = [
       "Öntsd a mázat a lazacra, és 2–3 percig főzd, közben kanállal folyamatosan locsold a halra, amíg a szósz fényes, sűrű mázzá sűrűsödik.",
       "Tálald a lazacot a rizzsel, kanalazd rá a maradék mázat, és szórd meg szezámmaggal és újhagymával."
     ],
+    "etrend": ["tejmentes"],
+    "allergenek": ["glutén", "hal", "szója", "szezám"],
+    "allergenekLehet": ["szulfitok"],
+    "etrendMegjegyzes": "A szójaszósz búzát tartalmaz. Ha a szaké helyett fehérbort használsz, az szulfitot tartalmaz.",
     "tipp": "A máz gyorsan sűrűsödik: amint fényes és szirupos, vedd le a tűzről, különben megég.",
     "kepAlt": "Fényes teriyaki mázzal bevont lazacfilé rizzsel, szezámmaggal és újhagymával"
   },
@@ -1166,6 +1286,10 @@ var RECEPTEK = [
       "A kész lapokat takard le nedves konyharuhával, hogy puhák maradjanak. Összesen 12 lapot süss.",
       "Egy lap közepére tegyél 1 púpozott evőkanál ankót, takard le egy másik lappal, és a széleket enyhén nyomd össze."
     ],
+    "etrend": ["vegetarianus", "tejmentes"],
+    "allergenek": ["glutén", "tojás"],
+    "allergenekLehet": [],
+    "etrendMegjegyzes": null,
     "tipp": "Az első lap általában próbalap: ezen látod, elég meleg-e a serpenyő. Egyenletes, barna színt kell kapnod.",
     "kepAlt": "Dorayaki: két barna kis palacsinta, közöttük sötét vörösbab-krém, félbevágva"
   },
@@ -1210,6 +1334,10 @@ var RECEPTEK = [
       "Kend meg a tetejét ghível, fordítsd meg újra, és a másik oldalát is kend meg. Spatulával nyomkodva süsd aranybarnára mindkét oldalát.",
       "Tálald forrón, egy kanál natúr joghurttal, egy darab vajjal és indiai savanyúsággal (achar)."
     ],
+    "etrend": ["vegetarianus"],
+    "allergenek": ["glutén", "tej"],
+    "allergenekLehet": [],
+    "etrendMegjegyzes": "A ghí tejtermék. Olajjal sütve vegán és tejmentes.",
     "tipp": "Ha a töltelék kibújik a nyújtás közben, szórj rá lisztet, és nyomd vissza: kis sérülésnél is finom marad.",
     "kepAlt": "Aranybarna, ghíben sült aloo paratha lepények joghurttal és savanyúsággal"
   },
@@ -1254,6 +1382,10 @@ var RECEPTEK = [
       "Öntsd hozzá a csicseriborsót és a vizet, sózd, és fedő alatt főzd 15 percig. Néhány csicseriborsót törj össze a kanállal, hogy a szósz sűrűbb legyen.",
       "Keverd bele a garam masalát és az amchurt, főzd még 2 percig, majd szórd meg friss korianderrel. Rizzsel tálald."
     ],
+    "etrend": ["vegetarianus", "vegan", "glutenmentes", "tejmentes"],
+    "allergenek": [],
+    "allergenekLehet": [],
+    "etrendMegjegyzes": "Fűszerkeverékeknél (garam masala) ellenőrizd a csomagolást.",
     "tipp": "A garam masalát mindig a főzés végén add hozzá, így megmarad az illata.",
     "kepAlt": "Csicseriborsó-curry sűrű paradicsomos szószban, friss korianderrel és basmati rizzsel"
   },
@@ -1302,6 +1434,10 @@ var RECEPTEK = [
       "A kasuri methit dörzsöld szét a tenyereid között, és szórd a szószba a garam masalával együtt. Közben főzd meg a basmati rizst (áztatás után 1,5-szeres vízben 12 perc).",
       "Tálald a csirkét a rizzsel, a tetejére tehetsz még egy kis tejszínt és egy darab vajat."
     ],
+    "etrend": ["glutenmentes"],
+    "allergenek": ["tej", "diófélék"],
+    "allergenekLehet": [],
+    "etrendMegjegyzes": null,
     "tipp": "A kashmiri chilipor főleg színt ad, nem csípős. Ha csak erős chilid van, abból csak egy csipetet tegyél.",
     "kepAlt": "Narancssárga, krémes butter chicken szósz csirkedarabokkal, basmati rizzsel"
   },
@@ -1342,6 +1478,10 @@ var RECEPTEK = [
       "A kész golyókat csepegtesd le, és 1 perc múlva tedd a langyos szirupba.",
       "Hagyd legalább 2 órán át a szirupban ázni, hogy megszívják magukat és a duplájukra dagadjanak. Langyosan tálald."
     ],
+    "etrend": ["vegetarianus"],
+    "allergenek": ["glutén", "tej"],
+    "allergenekLehet": [],
+    "etrendMegjegyzes": null,
     "tipp": "Forró olajjal dolgozol, legyen nálad fedő. A szirup és a golyók se legyenek egyszerre forrók, mert a golyók szétesnek.",
     "kepAlt": "Sötét aranybarna gulab jamun golyók szirupban tálkában, pisztáciával"
   }

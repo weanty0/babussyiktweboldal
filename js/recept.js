@@ -33,6 +33,31 @@
       "</li>";
   }
 
+  // --- Étrend és allergének blokk ---
+  function etrendBlokkHTML() {
+    var cimkek = ETREND_CIMKEK.map(function (c) {
+      var van = r.etrend.indexOf(c.id) !== -1;
+      return '<li class="etrend-sor' + (van ? " etrend-sor--igen" : "") + '" title="' + I.esc(c.leiras) + '">' +
+        '<span class="etrend-sor__jel" aria-hidden="true">' + (van ? "✓" : "–") + "</span>" +
+        I.esc(c.nev) + '<span class="sr-only">: ' + (van ? "igen" : "nem") + "</span></li>";
+    }).join("");
+    var tart = r.allergenek.length
+      ? r.allergenek.map(function (a) { return '<li class="allergen">' + I.esc(I.nagyKezdo(a)) + "</li>"; }).join("")
+      : '<li class="allergen allergen--nincs">Egyik főbb allergént sem tartalmazza</li>';
+    var lehet = r.allergenekLehet.length
+      ? '<p class="allergenek__lehet"><strong>Tartalmazhat</strong> (késztermék miatt): ' + r.allergenekLehet.map(I.esc).join(", ") + "</p>"
+      : "";
+    return '<section class="etrend-blokk" aria-labelledby="etrend-cim">' +
+      '<h2 id="etrend-cim">Étrend és allergének</h2>' +
+      '<div class="etrend-blokk__racs">' +
+        '<div><h3 class="etrend-blokk__alcim">Étrend</h3><ul class="etrend-lista">' + cimkek + "</ul></div>" +
+        '<div><h3 class="etrend-blokk__alcim">Allergének: tartalmaz</h3><ul class="allergenek">' + tart + "</ul>" + lehet + "</div>" +
+      "</div>" +
+      (r.etrendMegjegyzes ? '<p class="etrend-blokk__megj">' + I.IKON.info + "<span>" + I.esc(r.etrendMegjegyzes) + "</span></p>" : "") +
+      '<p class="etrend-blokk__figy">Az adatok a felsorolt hozzávalókon alapulnak. Késztermékeknél (kenyér, alaplé, csokoládé, fűszerkeverék) az összetétel gyártónként eltér, ezért allergia vagy cöliákia esetén mindig ellenőrizd a csomagolást.</p>' +
+      "</section>";
+  }
+
   // --- Hozzávalók ---
   var hozzavaloHTML = "";
   var sorszam = 0;
@@ -66,6 +91,7 @@
           "<h1>" + I.esc(r.nev) + "</h1>" +
           (r.eredetiNev !== r.nev ? '<p class="recept-fej__eredeti">' + I.esc(r.eredetiNev) + "</p>" : "") +
           '<p class="recept-fej__leiras">' + I.esc(r.leiras) + "</p>" +
+          I.etrendCimkekHTML(r, "etrend-cimkek--nagy") +
           '<ul class="adatsor">' +
             '<li><span class="adatsor__cimke">Adag</span><span class="adatsor__ertek" id="adag-kiiras">' + r.adag + " " + I.esc(r.adagEgyseg) + "</span></li>" +
             '<li><span class="adatsor__cimke">Idő</span><span class="adatsor__ertek" title="' + I.esc(idoReszlet) + '">' + I.esc(I.idoSzoveg(I.osszIdo(r))) + "</span></li>" +
@@ -99,6 +125,9 @@
           '<span class="makro__ertek"><span data-tap="rost">' + t.rost + "</span> g</span></div></li>" +
       "</ul>" +
     "</section>" +
+
+    // --- Étrend és allergének ---
+    etrendBlokkHTML() +
 
     // --- Hozzávalók és elkészítés ---
     '<div class="recept-torzs">' +
