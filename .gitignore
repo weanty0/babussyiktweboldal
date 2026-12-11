@@ -1,0 +1,8 @@
+# Operációs rendszer és szerkesztő szemete
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+*.swp
+*~
